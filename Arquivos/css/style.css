@@ -57,7 +57,52 @@
     padding: 60px;
     text-align: center;
 }
+.produtos{
+    padding: 40px 50px;
+}
+.produtos h2 {
+    font-size: 26px;
+    margin-bottom: 25px ;
+}
+.lista-produtos{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+.produto{
+    width: 250px;
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    text-align: center;
+}
+.preco{
+    font-size:20px ;
+    font-weight: bold;
+    color: #e87500;
+    margin: 15px;
+
+}
+.produto button {
+    background-color: #ff8c00;
+    color: white;
+    border: none;
+    padding: 10 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+.produto button:hover{
+    background-color: #cc7000;
+}
 /*  ----------------------- PÁGINA DOIS ---------------------- */
+
+#imagem {
+    padding: 0%;
+    width: 1000px;
+    height: 1000px;
+    background-color: black;
+}
 
 /*  ----------------------- PÁGINA TRÊS ---------------------- */
 

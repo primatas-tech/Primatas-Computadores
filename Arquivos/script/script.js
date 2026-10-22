@@ -37,3 +37,4 @@ class Imagem {
 const m = new Imagem("../img/D_NQ_NP_913882-MLA112207799502_062026-O.webp", "Descricao");
 const o = document.getElementById("imagem");
 m.exibir("imagem");
+
