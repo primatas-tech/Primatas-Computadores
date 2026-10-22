@@ -1,9 +1,13 @@
 "use strict";
 class Produto {
-    constructor(nome, preco, descricao) {
+    constructor(nome, preco, desc) {
         this.nome = nome;
         this.preco = preco;
-        this.desc = descricao;
+        this.desc = desc;
+    }
+
+    descricao() {
+        
     }
 };
 
@@ -22,4 +26,14 @@ class Imagem {
         }
         return img;
     }
+
+    exibir(containerId) {
+        const container = document.getElementById(containerId);
+        const img = this.criarElemento();
+        container.appendChild(img);
+    }
 };
+
+const m = new Imagem("../img/D_NQ_NP_913882-MLA112207799502_062026-O.webp", "Descricao");
+const o = document.getElementById("imagem");
+m.exibir("imagem");
