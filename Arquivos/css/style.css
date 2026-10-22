@@ -1,5 +1,62 @@
-/*  ----------------------- PÁGINA UM ---------------------- */
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
 
+/*  ----------------------- PÁGINA UM ---------------------- */
+.menu{
+    background-color: black;
+    color: white;
+    padding: 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.marca H1{
+    font-size: 32px;
+    margin-bottom: 8px;
+   
+}
+.marca P{
+    font-size: 14px;
+    color: #b0b0b0;
+    margin: 0;
+}
+.acoes{
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.acoes A {
+    color: aliceblue;
+    text-decoration: none;
+}
+.acoes a:hover{
+    color: orange;
+}
+.categorias{
+    display: flex;
+    gap: 30px;
+    padding: 15px;
+    align-items: center;
+    background-color: #10141d;
+}
+.categorias a{
+    color: #e0e0e0;
+    text-decoration: none;
+    font-size: 15px;
+    transition: color 0.3s ease;
+}
+.categorias a:hover{
+    color: orange;
+
+}
+.destaque{
+    padding: 60px;
+    text-align: center;
+}
 /*  ----------------------- PÁGINA DOIS ---------------------- */
 
 /*  ----------------------- PÁGINA TRÊS ---------------------- */
