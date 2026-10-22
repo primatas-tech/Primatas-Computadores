@@ -98,9 +98,11 @@
 /*  ----------------------- PÁGINA DOIS ---------------------- */
 
 #imagem {
+    display: block;
     padding: 0%;
-    width: 1000px;
-    height: 1000px;
+    height: auto;
+    width: auto;
+    object-fit: cover;
     background-color: black;
 }
 
