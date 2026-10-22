@@ -8,10 +8,18 @@ class Produto {
 };
 
 class Imagem {
-    constructor(nome, caminho, altura, largura) {
+    constructor(nome, caminho) {
         this.nome = nome;
         this.caminho = caminho;
-        this.altura = altura;
-        this.largura = largura;
+    }
+
+    criarElemento() {
+        const img = document.createElement("img");
+        img.src = this.caminho;
+        img.alt = this.nome;
+        img.onerror = () => {
+            console.error("Não foi possivel carregar a imagem: " + this.caminho);
+        }
+        return img;
     }
 };
