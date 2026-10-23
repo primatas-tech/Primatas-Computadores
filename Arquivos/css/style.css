@@ -97,6 +97,10 @@
 }
 /*  ----------------------- PRODUTO ---------------------- */
 
+* {
+    outline: 1px solid red;
+}
+
 #imagem {
     display: flex;
     padding: 0%;
@@ -128,7 +132,7 @@
     height: fit-content;
     width: auto;
     margin-left: auto;
-    flex: 1;
+    flex: 2;
 }
 
 .DivPreco {
@@ -140,8 +144,18 @@
     flex: 1;
 }
 
+.DivNome {
+    background-color: black;
+    display: flex;
+    height: fit-content;
+    width: auto;
+    margin-left: auto;
+    flex: 1;
+}
+
 .DivDescricao p ,
-.DivPreco p {
+.DivPreco p,
+.DivNome p {
     color: rgb(255, 191, 0);
 }
 

@@ -34,14 +34,16 @@ class Produto extends Imagem {
     }
 
     descricao() {
-        const p1 = document.getElementById("textoDesc"); // Recebe a descrição
-        const p2 = document.getElementById("preco"); // Recebe o preço
+        const p = document.getElementById("nome"); // Recebe o nome do produto
+        const p2 = document.getElementById("textoDesc"); // Recebe a descrição
+        const p3 = document.getElementById("preco"); // Recebe o preço
         const foto = new Imagem(this.nf, this.cf);
         foto.exibir("imagem");
-        p1.innerHTML = this.desc;
-        p2.innerHTML = this.preco;
+        p1.innerHTML = this.nome;
+        p2.innerHTML = this.desc;
+        p3.innerHTML = this.preco;
     }
 };
 
-const m = new Imagem("qualquer", "../img/mouse.webp");
+const m = new Imagem("Abusbi", "../img/mouse.webp");
 m.exibir("imagem");
