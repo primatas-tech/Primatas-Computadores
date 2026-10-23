@@ -1,15 +1,4 @@
 "use strict";
-class Produto {
-    constructor(nome, preco, desc) {
-        this.nome = nome;
-        this.preco = preco;
-        this.desc = desc;
-    }
-
-    descricao() {
-        
-    }
-};
 
 class Imagem {
     constructor(nome, caminho) {
@@ -34,6 +23,25 @@ class Imagem {
     }
 };
 
-const m = new Imagem("Descrição", "../img/mouse.webp");
-const o = document.getElementById("imagem");
+class Produto extends Imagem {
+    constructor(nome, preco, desc, nomeFoto, caminhoFoto) {
+        super();
+        this.nome = nome;
+        this.preco = preco;
+        this.desc = desc;
+        this.nf = nomeFoto;
+        this.cf = caminhoFoto;
+    }
+
+    descricao() {
+        const p1 = document.getElementById("textoDesc"); // Recebe a descrição
+        const p2 = document.getElementById("preco"); // Recebe o preço
+        const foto = new Imagem(this.nf, this.cf);
+        foto.exibir("imagem");
+        p1.innerHTML = this.desc;
+        p2.innerHTML = this.preco;
+    }
+};
+
+const m = new Imagem("qualquer", "../img/mouse.webp");
 m.exibir("imagem");

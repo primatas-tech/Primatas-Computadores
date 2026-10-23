@@ -4,7 +4,7 @@
     box-sizing: border-box;
 }
 
-/*  ----------------------- PÁGINA UM ---------------------- */
+/*  ----------------------- CENTRAL ---------------------- */
 .menu{
     background-color: black;
     color: white;
@@ -95,16 +95,58 @@
 .produto button:hover{
     background-color: #cc7000;
 }
-/*  ----------------------- PÁGINA DOIS ---------------------- */
+/*  ----------------------- PRODUTO ---------------------- */
 
 #imagem {
-    display: block;
+    display: flex;
     padding: 0%;
     height: auto;
-    width: auto;
-    object-fit: cover;
-    background-color: black;
+    width: fit-content;
 }
+
+.produto {
+    display: flex;
+    background-color: gray;
+    width: auto;
+    border-radius: 0;
+    flex-direction: row;
+    gap: 20px;
+}
+
+.informacoes {
+    display: flex;
+    background-color: gray;
+    width: auto;
+    border-radius: 0;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.DivDescricao {
+    background-color: black;
+    display: flex;
+    height: fit-content;
+    width: auto;
+    margin-left: auto;
+    flex: 1;
+}
+
+.DivPreco {
+    background-color: black;
+    display: block;
+    height: fit-content;
+    width: auto;
+    margin-left: auto;
+    flex: 1;
+}
+
+.DivDescricao p ,
+.DivPreco p {
+    color: rgb(255, 191, 0);
+}
+
+
+/* Vai mundando os nomes conforme tu for mexendo, tipo se tu for fazer o "Quem somos" na área da página 3, muda o nome pra QUEM SOMOS */
 
 /*  ----------------------- PÁGINA TRÊS ---------------------- */
 
