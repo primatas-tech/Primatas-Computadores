@@ -174,68 +174,81 @@ footer{
 }
 /*  ----------------------- PRODUTO ---------------------- */
 
-/* * {
+* {
     outline: 1px solid red;
-} */
+}
 
-*#imagem {
-    display: flex;
-    padding: 0%;
-    height: auto;
-    width: fit-content;
+p {
+    color: white;
 }
 
 .produto {
     display: flex;
-    background-color: gray;
+    background-color: rgb(31, 34, 34);
     width: auto;
     border-radius: 0;
     flex-direction: row;
     gap: 20px;
 }
 
+.espacoImg {
+    flex-basis: 50%;
+    flex-shrink: 0;
+    flex-grow: 0;
+    aspect-ratio: 3 / 2;
+}
+
 .informacoes {
     display: flex;
-    background-color: gray;
+    background-color: rgb(31, 34, 34);
     width: auto;
     border-radius: 0;
     flex-direction: column;
     gap: 20px;
+    flex-grow: 1;
 }
 
-.DivDescricao {
-    background-color: black;
+#imagem {
+    align-self: flex;
+    aspect-ratio: 4 / 5;
     display: flex;
-    height: fit-content;
-    width: auto;
-    margin-left: auto;
-    flex: 2;
 }
 
-.DivPreco {
-    background-color: black;
-    display: block;
-    height: fit-content;
-    width: auto;
-    margin-left: auto;
-    flex: 1;
+#imagem img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    flex-grow: 1;
+    flex-basis: auto;
 }
 
 .DivNome {
-    background-color: black;
-    display: flex;
+    background-color: rgb(31, 34, 34);
+    display: block;
     height: fit-content;
     width: auto;
-    margin-left: auto;
     flex: 1;
 }
-
-.DivDescricao p ,
-.DivPreco p,
+/* 
 .DivNome p {
-    color: rgb(255, 191, 0);
+    font-size: 5rem;
+} */
+
+.DivPreco {
+    background-color: rgb(31, 34, 34);
+    display: block;
+    height: fit-content;
+    width: auto;
 }
 
+
+.DivDescricao {
+    background-color: rgb(31, 34, 34);
+    display: block;
+    height: fit-content;
+    width: auto;
+    flex: 2;
+}
 
 /* Vai mundando os nomes conforme tu for mexendo, tipo se tu for fazer o "Quem somos" na área da página 3, muda o nome pra QUEM SOMOS */
 

@@ -45,5 +45,6 @@ class Produto extends Imagem {
     }
 };
 
-const m = new Imagem("Abusbi", "../img/processador.jpg");
-m.exibir("imagem");
+
+const m = new Produto("Zerístico", "9.90", 'abububububb', "processador", "../img/processador.jpg");
+m.descricao(); 
