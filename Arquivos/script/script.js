@@ -34,7 +34,7 @@ class Produto extends Imagem {
     }
 
     descricao() {
-        const p = document.getElementById("nome"); // Recebe o nome do produto
+        const p1 = document.getElementById("nome"); // Recebe o nome do produto
         const p2 = document.getElementById("textoDesc"); // Recebe a descrição
         const p3 = document.getElementById("preco"); // Recebe o preço
         const foto = new Imagem(this.nf, this.cf);
@@ -45,5 +45,5 @@ class Produto extends Imagem {
     }
 };
 
-const m = new Imagem("Abusbi", "../img/mouse.webp");
+const m = new Imagem("Abusbi", "../img/processador.jpg");
 m.exibir("imagem");
