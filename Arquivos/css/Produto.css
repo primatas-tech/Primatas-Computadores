@@ -9,12 +9,13 @@ p {
     color: white;
 }
   .menu{
-    background-color: rgb( 31,34,34);
+    background-color: rgb(74, 78, 78);
     color: white;
     padding: 50px;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    margin-left: 10px;
 }
 .marca H1{
     font-size: 40px;
