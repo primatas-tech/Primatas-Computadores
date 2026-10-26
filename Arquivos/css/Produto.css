@@ -8,8 +8,13 @@
 p {
     color: white;
 }
+<<<<<<< HEAD
   .menu{
     background-color: rgb(74, 78, 78);
+=======
+.menu{
+    background-color: rgb( 31,34,34);
+>>>>>>> 15e9473068f49b695d7ce78126bbff52f93e2290
     color: white;
     padding: 50px;
     display: flex;
