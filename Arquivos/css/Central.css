@@ -82,7 +82,7 @@ body{
 }
 .botao-destaque:hover{
     background-color: rgb( 204,90,25);
-}
+};
 .texto-destaque{
     flex: 1;
 }
@@ -129,18 +129,24 @@ body{
     margin: 15px;
 
 }
-.produto button {
+.produto a {
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
     height: 30px;
     width: 100%;
-    background-color: #ff8c00;
+    background-color: rgb(242,107,33);
     color: white;
-    border: none;
+    text-decoration: none;
+    font: 13.333px Arial, sans-serif;
     padding: 10px 20px;
     border-radius: 5px;
     cursor: pointer;
     transition: background-color 0.3s ease;
 }
-.produto button:hover{
+.produto a:hover{
     background-color: #cc7000;
 }
 
@@ -167,19 +173,25 @@ body{
     margin-top: 40px;
     
  }
- .oferta button{
+ .oferta a{
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
     height: 30px;
     width: 100%;
-   background-color: #ff8c00;
+    background-color: rgb(242,107,33);
     color: white;
-    border: none;
+    text-decoration: none;
+    font: 13.333px Arial, sans-serif;
     padding: 10px 20px;
     border-radius: 5px;
     cursor: pointer;
     transition: background-color 0.3s ease;
-    
- }
- .oferta button:hover{
+}
+
+ .oferta a:hover{
     background-color: #cc7000;
  }
  .ofertas h2{

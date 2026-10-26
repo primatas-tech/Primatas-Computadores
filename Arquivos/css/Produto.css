@@ -1,12 +1,63 @@
-
-/*  ----------------------- PRODUTO ---------------------- */
-
 * {
-    outline: 1px solid red;
-}
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;
+    /* outline: 1px solid red;*/
+} 
 
 p {
     color: white;
+}
+  .menu{
+    background-color: rgb( 31,34,34);
+    color: white;
+    padding: 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.marca H1{
+    font-size: 40px;
+    margin-bottom: 8px;
+   
+}
+.marca P{
+    font-size: 25px;
+    color: #b0b0b0;
+    margin: 0;
+}
+.acoes{
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    font-size: 25px ;
+    font-weight: bold;
+}
+
+.acoes A {
+    color: aliceblue;
+    text-decoration: none;
+}
+.acoes a:hover{
+    color: rgb(242,107,33);
+}
+.categorias{
+    display: flex;
+    gap: 30px;
+    padding: 15px;
+    align-items: center;
+    background-color: rgb( 31,34,34);
+
+}
+.categorias a{
+    color: #e0e0e0;
+    text-decoration: none;
+    font-size: 25px;
+    transition: color 0.3s ease;
+}
+.categorias a:hover{
+    color: rgb(242,107,33);
+
 }
 
 .produto {
@@ -15,12 +66,17 @@ p {
     width: auto;
     border-radius: 0;
     flex-direction: row;
-    gap: 20px;
+    gap: 40px;
+    min-height: 100vh;
+    padding: 50px;
+    align-items: center ;
 }
 
 .espacoImg {
+    justify-content: center;
+    width: 100%;
     flex-basis: 50%;
-    flex-shrink: 0;
+    flex-shrink: 1;
     flex-grow: 0;
     aspect-ratio: 3 / 2;
 }
@@ -58,18 +114,17 @@ p {
 }
 
 .DivNome p {
-    font-size: 5rem;
+    font-size: 2.5rem;
+    font-weight: bold;
 }
 
-.DivPreco {
-    font-size: 3rem;
-}
 
 .DivPreco {
     background-color: rgb(31, 34, 34);
     display: block;
     height: fit-content;
     width: auto;
+    font-size: 20px;
 }
 
 
@@ -79,4 +134,12 @@ p {
     height: fit-content;
     width: auto;
     flex: 2;
+}
+#preco{
+    font-size: 2rem;
+    font-weight: bold;
+    color: rgb(242,107,33);
+}
+#textoDesc{
+    font-size: 1rem;
 }
