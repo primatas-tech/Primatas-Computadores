@@ -41,10 +41,24 @@ class Produto {
         foto.exibir("imagem");
         p1.textContent = this.nome;
         p2.textContent = this.desc;
-        p3.textContent = "R$" + this.preco;
+        const valor = new Intl.NumberFormat('pt-br', {
+            style: "currency",
+            currency: 'BRL'
+        }).format(this.preco);
+        p3.textContent = valor;
     }
 };
 
 
-const m = new Produto("Zerístico", "9.90", 'abububububb', "processador", "../img/processador.jpg");
-m.descricao(); 
+const produtos = new Map([
+    ["gabinete", new Produto("Gabinete", "238.92", "Gabinate gamer da marca Pichau de altíssima qualidade", "gabinate de pc", "../img/gabinete.jpeg")],
+    ["headset", new Produto("Headset sem fio", "89.70", "Headsete da JBL", "fone sem fio", "../img/headset.jpeg")],
+    ["mouse", new Produto("Mouse", "128.90", "Mouse comm hiper sensi", "mouse gamer", "../img/mouse.jpeg")],
+    ["mousepad", new Produto("Mousepad", "46.90", "Mousepad confortável para jogos", "mousepad", "../img/mousepad.jpeg")],
+    ["processador", new Produto("Processador Ryzen 9", "569.87", "Processador ryzen 9 de 134 threads e 98 núcleos", "amd ryzen", "../img/processador.jpg")],
+    ["teclado", new Produto("Teclado Gamer", "890.86", "teclado com led imbutida", "Teclado lgbt", "../img/teclado-gamer.jpeg")]
+]);
+
+const id = new URLSearchParams(location.search).get("id");
+const produto = produtos.get(id);
+produto.descricao();
