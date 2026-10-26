@@ -106,7 +106,7 @@ body{
     margin-bottom: 25px ;
 
 }
-.lista-produtos{
+#lista-produtos{
     display: flex;
     flex-wrap: wrap;
     gap: 25px;

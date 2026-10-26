@@ -37,6 +37,10 @@ class Produto {
     }
 
     descricao() {
+        const conteiner = document.querySelector(".produto");
+        if (!conteiner) {
+            return;
+        }
         const foto = new Imagem(this.nf, this.cf);
         foto.exibir("imagem");
         p1.textContent = this.nome;
@@ -46,6 +50,18 @@ class Produto {
             currency: 'BRL'
         }).format(this.preco);
         p3.textContent = valor;
+    }
+
+    criarCard() {
+        const conteiner = document.querySelector("#lista-produtos");
+        if (!conteiner) {
+            return;
+        }
+        const card = document.createElement("div");
+        card.className = "produto";
+        const foto = new Imagem(this.nf, this.cf);
+        foto.criarElemento();
+        card.appendChild(foto);
     }
 };
 
@@ -62,3 +78,6 @@ const produtos = new Map([
 const id = new URLSearchParams(location.search).get("id");
 const produto = produtos.get(id);
 produto.descricao();
+
+const m = produto.get("gabinete");
+m.criarCard();
