@@ -10,9 +10,12 @@ p {
 }
   .menu{
     background-color: rgb(74, 78, 78);
+<<<<<<< HEAD
   }
 .menu{
     background-color: rgb( 31,34,34);
+=======
+>>>>>>> 5a0743b29040d2305732ddb5538ae6cdaf04be75
     color: white;
     padding: 50px;
     display: flex;
