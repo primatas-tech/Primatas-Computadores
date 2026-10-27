@@ -88,12 +88,12 @@ class Produto {
 
 
 const catalogo = new Map([
-    ["gabinete", new Produto("Gabinete", "238.92", "Gabinate gamer da marca Pichau de altíssima qualidade", "gabinate de pc", "img/gabinete.jpeg", "gabinete")],
+    ["gabinete", new Produto("Gabinete", 238.92, "Gabinate gamer da marca Pichau de altíssima qualidade", "gabinate de pc", "img/gabinete.jpeg", "gabinete")],
     ["processador", new Produto("Processador Ryzen 9", "569.87", "Processador ryzen 9 de 134 threads e 98 núcleos", "amd ryzen", "img/processador.jpg", "processador")],
-    ["mouse", new Produto("Mouse", "128.90", "Mouse comm hiper sensi", "mouse gamer", "img/mouse.jpeg", "mouse")],
-    ["headset", new Produto("Headset sem fio", "89.70", "Headsete da JBL", "fone sem fio", "img/headset.jpeg", "headset")],
-    ["mousepad", new Produto("Mousepad", "46.90", "Mousepad confortável para jogos", "mousepad", "img/mousepad.jpeg", "mousepad")],
-    ["teclado", new Produto("Teclado Gamer", "890.86", "teclado com led imbutida", "Teclado lgbt", "img/teclado-gamer.jpeg", "teclado")]
+    ["mouse", new Produto("Mouse", 128.90, "Mouse comm hiper sensi", "mouse gamer", "img/mouse.jpeg", "mouse")],
+    ["headset", new Produto("Headset sem fio", 89.70, "Headsete da JBL", "fone sem fio", "img/headset.jpeg", "headset")],
+    ["mousepad", new Produto("Mousepad", 46.90, "Mousepad confortável para jogos", "mousepad", "img/mousepad.jpeg", "mousepad")],
+    ["teclado", new Produto("Teclado Gamer", 890.86, "teclado com led imbutida", "Teclado lgbt", "img/teclado-gamer.jpeg", "teclado")]
 ]);
 
 const id = new URLSearchParams(location.search).get("id");
