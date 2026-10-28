@@ -142,6 +142,26 @@ body{
     margin-bottom: 25px ;
 
 }
+.titulo-secao{
+    margin-bottom: 30px;
+}
+.Subtitulo-secao{
+    display: block;
+    color: rgb(242, 107, 33);
+    font-size: 16px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+}
+.titulo-secao h2{
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+.titulo-secao p {
+    color: #b0b0b0;
+    font-size: 20px;
+    line-height: 1.6;
+}
 #lista-produtos{
     display: flex;
     flex-wrap: wrap;
