@@ -9,11 +9,11 @@ function formatarValor(valor) {
         style: "currency",
         currency: 'BRL'
     }).format(valor);
-}
+} // Exibe os preços na formatação da moeda
 
 function receberParametro(id) {
     return new URLSearchParams(location.search).get(id);
-}
+} // Usado para receber informações que vem do HTML
 
 class Imagem {
     constructor(nome, caminho) {
@@ -21,7 +21,7 @@ class Imagem {
         this.caminho = caminho;
     }
 
-    criarElemento() {
+    criarElemento() { // Cria a tag imagem no html com as informações passadas
         const img = document.createElement("img");
         img.src = this.caminho;
         img.alt = this.nome;
@@ -35,7 +35,7 @@ class Imagem {
         const container = document.getElementById(containerId);
         const img = this.criarElemento();
         container.appendChild(img);
-    }
+    } // Exibe a imagem
 };
 
 class Produto {
@@ -48,10 +48,10 @@ class Produto {
         this.chave = chave
     }
 
-    descricao() {
+    descricao() { // Exibe o produto com suas informações na página produto
         const conteiner = document.querySelector("#imagem");
         let imagem = 0;
-        if (!conteiner) {
+        if (!conteiner) { // Verifica, se não estiver na página produto, a função é imediatamente interrompida
             return;
         }
         const url = location.pathname;
@@ -60,16 +60,18 @@ class Produto {
         }
         else {
             imagem = new Imagem(this.nf, "../" + this.cf);
-        }
+        } // Verifica em qual página está para ir a pasta de imagens de forma certa
+
         const foto = imagem;
         foto.exibir("imagem");
         p1.textContent = this.nome;
         p2.textContent = this.desc;
         const valor = formatarValor(this.preco);
-        p3.textContent = valor;
+        p3.textContent = valor; 
+        // Escrevem as informações
     }
 
-    criarCard() {
+    criarCard() { // Cria os cards na página home
         const conteiner = document.querySelector("#lista-produtos");
         if (!conteiner) {
             return;
@@ -88,28 +90,37 @@ class Produto {
         link.textContent = "ver produto";
         card.append(imagem, nome_produto, preco_p, link);
         conteiner.appendChild(card);
+        // Basicamente, isso tudo vai criar todos os elementos do HTML configurados com suas classes e o que cada um deve exibir
     }
 };
 
 function registrarNoCarrinho() {
-    // Recebe o id do produto
+    // Recebe o id do produto para colocá-lo no carrinho
     const produto = receberParametro("id");
     if (!catalogo.has(produto)) {
         return;
     }
-    const seletor = document.querySelector("#seletor");
-    const btn = document.querySelector("#quantidade");
+    const seletor = document.querySelector("#seletor"); // Receberá o valor do seletor (ainda será implementado no html)
+    const btn = document.querySelector("#quantidade"); // Auxiliar do seletor 
     btn.addEventListener("click", () => {
         const quant = Number(seletor.value);
         const obj = JSON.parse(localStorage.getItem("carrinho-produto")) ?? {};
         obj[produto] = (obj[produto] ?? 0) + quant;
         const guardar = JSON.stringify(obj);
         localStorage.setItem("carrinho-produto", guardar);
-    })
+    }) // Recebe o id do produto com um número que informa quantas unidades vão ao carrinho. Se o cliente quiser 2 unidades, e depois mais 3, as unidades se somarão em 5. Essa função vai fazer essa verificação, procurando saber se na página carrinho já existe o id de determinado produto. Caso tenha, apenas a quantidade aumenta, se não, o produto é registrado com pelo menos 1 unidade. O processo para isso é feito com localStorage e JSON stringify
 }
 
-async function carregarProdutos() {
-    const resposta = await fetch("script/produtos.json");
+async function carregarProdutos() { // Carrega todos os objetos a partir do .json
+    const conteiner = document.querySelector("#imagem"); // Verifica se está na página produto
+    let resposta = 0;
+    if (conteiner) {
+        resposta = await fetch("../script/produtos.json"); 
+    }
+    else {
+        resposta = await fetch("script/produtos.json");
+    } // A condicional muda o caminho de acordo com em qual página está
+
     if (!resposta.ok) {
         console.log("Falha ao carregar. Status", resposta.status);
         return;
@@ -117,7 +128,7 @@ async function carregarProdutos() {
     return await resposta.json();
 }
 
-async function main() {
+async function main() { // Código inteiro do JS, que agora é assíncrono por causa do json
     const itens = await carregarProdutos();
     for (const p of itens) {
         catalogo.set(p.id, new Produto(p.nome, p.preco, p.desc, p.nomeFoto, p.caminhoFoto, p.id))
