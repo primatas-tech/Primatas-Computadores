@@ -4,6 +4,17 @@ const p1 = document.getElementById("nome"); // Recebe o nome do produto
 const p2 = document.getElementById("textoDesc"); // Recebe a descrição
 const p3 = document.getElementById("preco"); // Recebe o preço
 
+function formatarValor(valor) {
+    return new Intl.NumberFormat ('pt-br', {
+        style: "currency",
+        currency: 'BRL'
+    }).format(valor);
+}
+
+function receberParametro(id) {
+    return new URLSearchParams(location.search).get(id);
+}
+
 class Imagem {
     constructor(nome, caminho) {
         this.nome = nome;
@@ -54,10 +65,7 @@ class Produto {
         foto.exibir("imagem");
         p1.textContent = this.nome;
         p2.textContent = this.desc;
-        const valor = new Intl.NumberFormat('pt-br', {
-            style: "currency",
-            currency: 'BRL'
-        }).format(this.preco);
+        const valor = formatarValor(this.preco);
         p3.textContent = valor;
     }
 
@@ -74,10 +82,7 @@ class Produto {
         nome_produto.textContent = this.nome;
         const preco_p = document.createElement("p");
         preco_p.className = "preco";
-        preco_p.textContent = new Intl.NumberFormat('pt-br', {
-            style: "currency",
-            currency: 'BRL'
-        }).format(this.preco);
+        preco_p.textContent = formatarValor(this.preco);
         const link = document.createElement("a");
         link.href = "pages/Produto.html?id=" + this.chave;
         link.textContent = "ver produto";
@@ -86,6 +91,22 @@ class Produto {
     }
 };
 
+function registrarNoCarrinho() {
+    // Recebe o id do produto
+    const produto = receberParametro("id");
+    if (!catalogo.has(produto)) {
+        return;
+    }
+    const seletor = document.querySelector("#seletor");
+    const btn = document.querySelector("#quantidade");
+    btn.addEventListener("click", () => {
+        const quant = Number(seletor.value);
+        const obj = JSON.parse(localStorage.getItem("carrinho-produto")) ?? {};
+        obj[produto] = (obj[produto] ?? 0) + quant;
+        const guardar = JSON.stringify(obj);
+        localStorage.setItem("carrinho-produto", guardar);
+    })
+}
 
 const catalogo = new Map([
     ["gabinete", new Produto("Gabinete", 238.92, "Gabinate gamer da marca Pichau de altíssima qualidade", "gabinate de pc", "img/gabinete.jpeg", "gabinete")],
@@ -96,7 +117,8 @@ const catalogo = new Map([
     ["teclado", new Produto("Teclado Gamer", 890.86, "teclado com led imbutida", "Teclado lgbt", "img/teclado-gamer.jpeg", "teclado")]
 ]);
 
-const id = new URLSearchParams(location.search).get("id");
+
+const id = receberParametro("id");
 const produto = catalogo.get(id);
 if (produto) {
     produto.descricao();    
