@@ -1,0 +1,55 @@
+[
+    {
+        "id": "gabinete",
+        "nome": "Gabinete",
+        "preco": 238.92,
+        "desc": "Gabinete gamer da marca Pichau de altíssima qualidade",
+        "nomeFoto": "Gabinete de PC",
+        "caminhoFoto": "img/gabinete.jpeg"
+    },
+
+    {
+        "id": "processador",
+        "nome": "Processador Ryzen 9",
+        "preco": 569.87,
+        "desc": "Processador Ryzen 9 de 134 threads e 98 núcleos",
+        "nomeFoto": "AMD Ryzen",
+        "caminhoFoto": "img/processador.jpg"
+    },
+
+    {
+        "id": "mouse",
+        "nome": "Mouse",
+        "preco": 128.90,
+        "desc": "Mouse com hipersensibilidade",
+        "nomeFoto": "Mouse gamer",
+        "caminhoFoto": "img/mouse.jpeg"
+    },
+
+    {
+        "id": "headset",
+        "nome": "Headset sem fio",
+        "preco": 89.70,
+        "desc": "Headset da JBL",
+        "nomeFoto": "Fone sem fio",
+        "caminhoFoto": "img/headset.jpeg"
+    },
+
+    {
+        "id": "mousepad",
+        "nome": "Mousepad",
+        "preco": 46.90,
+        "desc": "Mousepad confortável para jogos",
+        "nomeFoto": "Mousepad",
+        "caminhoFoto": "img/mousepad.jpeg"
+    },
+    
+    {
+        "id": "teclado",
+        "nome": "Teclado Gamer",
+        "preco": 890.86,
+        "desc": "Teclado com LED embutido",
+        "nomeFoto": "Teclado LGBT",
+        "caminhoFoto": "img/teclado-gamer.jpeg"
+    }
+]
