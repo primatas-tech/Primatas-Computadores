@@ -1,14 +1,35 @@
-*{
-    padding: 0;
-    margin: 0;
-    box-sizing: border-box;
+:root{
+    --fundo: rgb(31, 34, 34);
+    --fundo-card: rgb(42, 46, 47);
+    --borda: rgb(70, 74, 75);
+    --laranja: rgb(242, 107, 33);
+    --texto-suave: #b0b0b0;
 }
 
+/* base de tudo: 1rem passa a valer isso. Cresce com a tela, com piso e teto */
+html{
+    font-size: clamp(0.875rem, 0.75rem + 0.35vw, 1.125rem);
+}
+
+* {
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;
+    /* outline: 1px solid red;*/
+} 
+
 body{
-    background-color: rgb( 31,34,34);
+    background-color: var(--fundo);
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+p {
     color: white;
 }
-/*cabecalho dos caba*/
+  .menu{
+    background-color: rgb(74, 78, 78);
+  }
 .menu{
     background-color: rgb( 31,34,34);
     color: white;
@@ -16,6 +37,7 @@ body{
     display: flex;
     justify-content: space-between;
     align-items: center;
+    margin-left: 10px;
 }
 .marca H1{
     font-size: 40px;
@@ -23,7 +45,7 @@ body{
    
 }
 .marca P{
-    font-size: 20px;
+    font-size: 25px;
     color: #b0b0b0;
     margin: 0;
 }
@@ -31,7 +53,8 @@ body{
     display: flex;
     justify-content: space-between;
     gap: 24px;
-    font-size: 20px ;
+    font-size: 25px ;
+    font-weight: bold;
 }
 
 .acoes A {
@@ -52,13 +75,150 @@ body{
 .categorias a{
     color: #e0e0e0;
     text-decoration: none;
-    font-size: 20px;
+    font-size: 25px;
     transition: color 0.3s ease;
 }
 .categorias a:hover{
     color: rgb(242,107,33);
 
 }
+/*estrutura do corpo*/
 
-/*estrutura do site*/
+.conteudo {
+    padding: 1rem 3rem 3rem;
+}
 
+.titulo-pagina {
+    font-size: 1.75rem;
+    margin-bottom: 1rem;
+}
+
+.carrinho {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 1.5rem;
+    align-items: start;
+}
+
+/* coluna da esquerda */
+.itens-carrinho {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background-color: var(--fundo-card);
+    border-radius: 0.9rem;
+    padding: 0.75rem;
+}
+
+.imagem {
+    width: 6rem;
+    height: 6rem;
+    flex-shrink: 0;
+    background-color: white;
+    border-radius: 0.7rem;
+    overflow: hidden;
+}
+
+.imagem img {
+    width: 30%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.info h3 {
+    font-size: 1.25rem;
+    margin-bottom: 0.3rem;
+}
+
+.preco {
+    font-size: 0.95rem;
+    color: #d0d0d0;
+    margin-bottom: 0.4rem;
+}
+
+.badge {
+    display: inline-block;
+    background-color: var(--laranja);
+    color: white;
+    font-size: 0.85rem;
+    padding: 0.2em 0.8em;
+    border-radius: 999rem;
+}
+
+/* coluna da direita */
+.resumo {
+    background-color: var(--fundo);
+    border: 1px solid var(--borda);
+    border-radius: 0.9rem;
+    padding: 1.25rem;
+}
+
+.resumo h3 {
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+}
+
+.linha {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.95rem;
+    color: #d0d0d0;
+    margin-bottom: 1rem;
+}
+
+.total {
+    border-top: 1px solid var(--borda);
+    padding-top: 1rem;
+    margin-bottom: 1rem;
+}
+
+.total-rotulo {
+    font-size: 1.25rem;
+    font-weight: bold;
+    margin-bottom: 0.4rem;
+}
+
+.total-valor {
+    font-size: 1.6rem;
+    font-weight: bold;
+    color: var(--laranja);
+}
+
+#finalizar-compra {
+    width: 100%;
+    background-color: var(--laranja);
+    color: white;
+    border: none;
+    border-radius: 0.5rem;
+    padding: 0.75rem;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: filter 0.2s ease;
+}
+
+#finalizar-compra:hover {
+    filter: brightness(1.1);
+}
+
+/* celular e telas estreitas: uma coluna só */
+@media (max-width: 48rem) {
+    .conteudo {
+        padding: 1rem 1.25rem 2rem;
+    }
+
+    .carrinho {
+        grid-template-columns: 1fr;
+    }
+
+    .imagem {
+        width: 5rem;
+        height: 5rem;
+    }
+}

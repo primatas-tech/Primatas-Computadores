@@ -147,3 +147,14 @@ p {
 #textoDesc{
     font-size: 1rem;
 }
+
+label {
+    color: white;
+}
+
+#seletor {
+    width: 15%;
+    color: white;
+    background-color: rgb( 31,34,34);
+    border-color: rgb(242,107,33);
+}

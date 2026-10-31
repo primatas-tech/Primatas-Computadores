@@ -92,6 +92,38 @@ class Produto {
         conteiner.appendChild(card);
         // Basicamente, isso tudo vai criar todos os elementos do HTML configurados com suas classes e o que cada um deve exibir
     }
+
+    cardCarrinho(quantidade) {
+        const conteiner = document.querySelector(".itens-carrinho");
+        let imagem = 0;
+        if (!conteiner) {
+            return;
+        }
+        const card = document.createElement("article");
+        card.className = "item";
+        const url = location.pathname;
+        if (url == "/Arquivos/index.html") {
+            imagem = new Imagem(this.nf, this.cf)
+        }
+        else {
+            imagem = new Imagem(this.nf, "../" + this.cf);
+        }
+        const foto = imagem.criarElemento();
+        foto.className = "imagem";
+        const info = document.createElement("div");
+        info.className = "info";
+        const titulo = document.createElement("h3");
+        titulo.textContent = this.nome;
+        const p = document.createElement("p");
+        p.className = "preco";
+        p.textContent = formatarValor(this.preco);
+        const quantidade_elemento = document.createElement("span");
+        quantidade_elemento.className = "badge";
+        quantidade_elemento.textContent = "Quantidade: " + quantidade;
+        info.append(titulo, p, quantidade_elemento)
+        card.append(foto, info);
+        conteiner.appendChild(card);
+    }
 };
 
 function registrarNoCarrinho() {
@@ -100,8 +132,8 @@ function registrarNoCarrinho() {
     if (!catalogo.has(produto)) {
         return;
     }
-    const seletor = document.querySelector("#seletor"); // Receberá o valor do seletor (ainda será implementado no html)
-    const btn = document.querySelector("#quantidade"); // Auxiliar do seletor 
+    const seletor = document.querySelector("#seletor");
+    const btn = document.querySelector("#btnCarrinho"); // Auxiliar do seletor 
     btn.addEventListener("click", () => {
         const quant = Number(seletor.value);
         const obj = JSON.parse(localStorage.getItem("carrinho-produto")) ?? {};
@@ -112,9 +144,10 @@ function registrarNoCarrinho() {
 }
 
 async function carregarProdutos() { // Carrega todos os objetos a partir do .json
-    const conteiner = document.querySelector("#imagem"); // Verifica se está na página produto
+    const conteiner = document.querySelector("#imagem"); // Verifica se está na página produto ou na página carrinho
+    const carrinho = document.querySelector(".itens-carrinho");
     let resposta = 0;
-    if (conteiner) {
+    if (conteiner || carrinho) {
         resposta = await fetch("../script/produtos.json"); 
     }
     else {
@@ -130,9 +163,11 @@ async function carregarProdutos() { // Carrega todos os objetos a partir do .jso
 
 async function main() { // Código inteiro do JS, que agora é assíncrono por causa do json
     const itens = await carregarProdutos();
+
     for (const p of itens) {
         catalogo.set(p.id, new Produto(p.nome, p.preco, p.desc, p.nomeFoto, p.caminhoFoto, p.id))
     }
+    registrarNoCarrinho();
     const id = receberParametro("id");
     const produto = catalogo.get(id);
     if (produto) {
@@ -140,12 +175,26 @@ async function main() { // Código inteiro do JS, que agora é assíncrono por c
     }
 
     const destaques = ["gabinete", "mouse", "processador"];
-
     for (const i of destaques) {
         const item = catalogo.get(i);
         if (item) {
             item.criarCard();
         } 
+    }
+
+    const conteiner = document.querySelector(".itens-carrinho");
+    if (conteiner) {
+        const carrinho = JSON.parse(localStorage.getItem("carrinho-produto")) ?? {};
+        let tot = 0;
+        for (const [item, quant] of Object.entries(carrinho)) {
+            const obj = catalogo.get(item);
+            obj.cardCarrinho(quant);
+            tot += obj.preco * quant;
+        }
+        const subtotal = document.querySelector("#subtotal");
+        subtotal.textContent = formatarValor(tot);
+        const total = document.querySelector("#total");
+        total.textContent = formatarValor(tot + 25);
     }
 }
 
