@@ -120,7 +120,12 @@ class Produto {
         const quantidade_elemento = document.createElement("span");
         quantidade_elemento.className = "badge";
         quantidade_elemento.textContent = "Quantidade: " + quantidade;
+        const frete = document.querySelector("#frete");
+        frete.textContent = formatarValor(0);
         info.append(titulo, p, quantidade_elemento)
+        if (quantidade_elemento) {
+            frete.textContent = formatarValor(25);
+        }
         card.append(foto, info);
         conteiner.appendChild(card);
     }
@@ -192,10 +197,24 @@ async function main() { // Código inteiro do JS, que agora é assíncrono por c
             tot += obj.preco * quant;
         }
         const subtotal = document.querySelector("#subtotal");
+        const verificar = document.querySelector(".info");
         subtotal.textContent = formatarValor(tot);
         const total = document.querySelector("#total");
         total.textContent = formatarValor(tot + 25);
     }
+
+    const btn = document.getElementById("finalizar-compra");
+    btn.addEventListener('click', () => {
+        localStorage.clear();
+        const limpar_carrinho = document.querySelector(".itens-carrinho");
+        const limpar_preco = document.querySelector(".total-valor");
+        const limpar_subtotal = document.querySelector("#subtotal");
+        const limpar_frete = document.querySelector("#frete");
+        limpar_carrinho.innerHTML = "";
+        limpar_preco.textContent = formatarValor(0);
+        limpar_subtotal.textContent = formatarValor(0);
+        limpar_frete.textContent = formatarValor(0);
+    })
 }
 
 
