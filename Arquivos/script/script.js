@@ -110,19 +110,42 @@ class Produto {
         }
         const foto = imagem.criarElemento();
         foto.className = "imagem";
+
         const info = document.createElement("div");
         info.className = "info";
+
         const titulo = document.createElement("h3");
         titulo.textContent = this.nome;
+
         const p = document.createElement("p");
         p.className = "preco";
         p.textContent = formatarValor(this.preco);
+
+        const controle_q = document.createElement("div");
+        controle_q.className = "controle-quantidade";
+
+        const btn_mais = document.createElement("button");
+        const btn_menos = document.createElement("button");
+        btn_mais.type = "button";
+        btn_menos.type = "button";
+        btn_mais.textContent = "+";
+        btn_menos.textContent = "-";
+        btn_mais.className = "btn-quantidade";
+        btn_menos.className = "btn-quantidade";
+
         const quantidade_elemento = document.createElement("span");
         quantidade_elemento.className = "badge";
-        quantidade_elemento.textContent = "Quantidade: " + quantidade;
+        const quantidade_input = document.createElement("input");
+        quantidade_input.type = "number";
+        quantidade_input.min = 1;
+        quantidade_input.value = quantidade;
+        quantidade_input.step = 1;
+        quantidade_elemento.appendChild(quantidade_input);
+        controle_q.append(btn_menos, quantidade_elemento, btn_mais);
+
         const frete = document.querySelector("#frete");
         frete.textContent = formatarValor(0);
-        info.append(titulo, p, quantidade_elemento)
+        info.append(titulo, p, controle_q);
         if (quantidade_elemento) {
             frete.textContent = formatarValor(25);
         }
@@ -146,6 +169,33 @@ function registrarNoCarrinho() {
         const guardar = JSON.stringify(obj);
         localStorage.setItem("carrinho-produto", guardar);
     }) // Recebe o id do produto com um número que informa quantas unidades vão ao carrinho. Se o cliente quiser 2 unidades, e depois mais 3, as unidades se somarão em 5. Essa função vai fazer essa verificação, procurando saber se na página carrinho já existe o id de determinado produto. Caso tenha, apenas a quantidade aumenta, se não, o produto é registrado com pelo menos 1 unidade. O processo para isso é feito com localStorage e JSON stringify
+}
+
+function carregarCarrinho() {
+    const conteiner = document.querySelector(".itens-carrinho");
+    if (!conteiner) {
+        return;
+    }
+    conteiner.innerHTML = "";
+    const carrinho = JSON.parse(localStorage.getItem("carrinho-produto")) ?? {};
+    let tot = 0;
+    const frete = document.querySelector("#frete");
+    frete.textContent = formatarValor(0);
+    for (const [item, quant] of Object.entries(carrinho)) {
+        const obj = catalogo.get(item);
+        obj.cardCarrinho(quant);
+        tot += obj.preco * quant;
+    }
+    const subtotal = document.querySelector("#subtotal");
+    // const verificar = document.querySelector(".info");
+    subtotal.textContent = formatarValor(tot);
+    const total = document.querySelector("#total");
+    if (tot > 0) {
+        total.textContent = formatarValor(tot + 25);
+    }
+    else {
+        total.textContent = formatarValor(0);
+    }
 }
 
 async function carregarProdutos() { // Carrega todos os objetos a partir do .json
@@ -187,25 +237,10 @@ async function main() { // Código inteiro do JS, que agora é assíncrono por c
         } 
     }
 
-    const conteiner = document.querySelector(".itens-carrinho");
-    if (conteiner) {
-        const carrinho = JSON.parse(localStorage.getItem("carrinho-produto")) ?? {};
-        let tot = 0;
-        for (const [item, quant] of Object.entries(carrinho)) {
-            const obj = catalogo.get(item);
-            obj.cardCarrinho(quant);
-            tot += obj.preco * quant;
-        }
-        const subtotal = document.querySelector("#subtotal");
-        const verificar = document.querySelector(".info");
-        subtotal.textContent = formatarValor(tot);
-        const total = document.querySelector("#total");
-        total.textContent = formatarValor(tot + 25);
-    }
-
+    carregarCarrinho();
     const btn = document.getElementById("finalizar-compra");
     btn.addEventListener('click', () => {
-        localStorage.clear();
+        localStorage.removeItem("carrinho-produto");
         const limpar_carrinho = document.querySelector(".itens-carrinho");
         const limpar_preco = document.querySelector(".total-valor");
         const limpar_subtotal = document.querySelector("#subtotal");
@@ -214,7 +249,7 @@ async function main() { // Código inteiro do JS, que agora é assíncrono por c
         limpar_preco.textContent = formatarValor(0);
         limpar_subtotal.textContent = formatarValor(0);
         limpar_frete.textContent = formatarValor(0);
-    })
+    });
 }
 
 
