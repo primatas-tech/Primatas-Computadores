@@ -15,6 +15,20 @@ function receberParametro(id) {
     return new URLSearchParams(location.search).get(id);
 } // Usado para receber informações que vem do HTML
 
+function mudarQuant(id, variacao) {
+    const carrinho = JSON.parse(localStorage.getItem("carrinho-produto")) ?? {};
+    const quant_atual = carrinho[id] ?? 0;
+    const quant_novo = quant_atual + variacao;
+    if (quant_novo <= 0) {
+        delete carrinho[id];
+    }
+    else {
+        carrinho[id] = quant_novo;
+    }
+    localStorage.setItem("carrinho-produto", JSON.stringify(carrinho));
+    carregarCarrinho();
+}
+
 class Imagem {
     constructor(nome, caminho) {
         this.nome = nome;
@@ -132,20 +146,30 @@ class Produto {
         btn_menos.textContent = "-";
         btn_mais.className = "btn-quantidade";
         btn_menos.className = "btn-quantidade";
+        btn_mais.addEventListener("click", () => { mudarQuant(this.chave, +1) });
+        btn_menos.addEventListener("click", () => { mudarQuant(this.chave, -1) });
 
         const quantidade_elemento = document.createElement("span");
         quantidade_elemento.className = "badge";
-        const quantidade_input = document.createElement("input");
-        quantidade_input.type = "number";
-        quantidade_input.min = 1;
-        quantidade_input.value = quantidade;
-        quantidade_input.step = 1;
-        quantidade_elemento.appendChild(quantidade_input);
+        quantidade_elemento.textContent = quantidade;
         controle_q.append(btn_menos, quantidade_elemento, btn_mais);
+
+        const remover = document.createElement("div");
+        remover.className = "remover";
+        const btn_remover = document.createElement("button");
+        btn_remover.className = "remover";
+        btn_remover.textContent = "X";
+        btn_remover.addEventListener("click", () => {
+            const carrinho = JSON.parse(localStorage.getItem("carrinho-produto")) ?? {};
+            delete carrinho[this.chave];
+            localStorage.setItem("carrinho-produto", JSON.stringify(carrinho));
+            carregarCarrinho();
+        })
+        remover.appendChild(btn_remover);
 
         const frete = document.querySelector("#frete");
         frete.textContent = formatarValor(0);
-        info.append(titulo, p, controle_q);
+        info.append(titulo, p, controle_q, remover);
         if (quantidade_elemento) {
             frete.textContent = formatarValor(25);
         }
@@ -251,7 +275,6 @@ async function main() { // Código inteiro do JS, que agora é assíncrono por c
         limpar_frete.textContent = formatarValor(0);
     });
 }
-
 
 const catalogo = new Map();
 main();

@@ -144,11 +144,18 @@ p {
 
 .badge {
     display: inline-block;
-    background-color: var(--laranja);
+    background-color: var(--fundo);
     color: white;
     font-size: 0.85rem;
     padding: 0.2em 0.8em;
     border-radius: 999rem;
+}
+
+/* Controle de quantidade: - [qtd] + lado a lado */
+.controle-quantidade {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
 }
 
 /* coluna da direita */
@@ -205,6 +212,69 @@ p {
 
 #finalizar-compra:hover {
     filter: brightness(1.1);
+}
+
+
+
+/* Botões + e - */
+.btn-quantidade {
+    background-color: var(--laranja);
+    color: white;
+    border: none;
+    border-radius: 0.4rem;
+    width: 1.5rem;
+    height: 1.5rem;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.btn-quantidade:hover {
+    background-color: color-mix(in srgb, var(--laranja) 85%, white);
+}
+
+.btn-quantidade:active {
+    transform: scale(0.95);
+}
+
+/* Botão X (remover) - canto superior direito do card */
+.item {
+    position: relative;  /* para o X ficar absoluto relativo ao card */
+}
+
+.remover {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    background-color: var(--fundo-card);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 2rem;
+    height: 2rem;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.7;
+    transition: opacity 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.remover:hover {
+    opacity: 1;
+    color: var(--laranja);
+    transform: scale(1.15);
+}
+
+.remover:focus-visible {
+    outline: 2px solid var(--laranja);
+    outline-offset: 2px;
 }
 
 /* celular e telas estreitas: uma coluna só */
