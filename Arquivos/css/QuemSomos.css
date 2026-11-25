@@ -277,3 +277,52 @@ body{
 .botao-catalogo:hover {
     background-color: rgb(204, 90, 25);
 }
+
+/* rodape */
+footer {
+    background-color: rgb(31, 34, 34);
+    color: #ffffff;
+    padding: 40px 50px 20px;
+    border-top: 3px solid rgb(242, 107, 33);
+}
+.informacoes-loja {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+.informacoes-loja h3 {
+    color: rgb(242, 107, 33);
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+.informacoes-loja p {
+    color: #c5c5c5;
+    font-size: 20px;
+    line-height: 1.8;
+}
+.direitos {
+    border-top: 1px solid #454545;
+    padding-top: 20px;
+    text-align: center;
+    color: #9999;
+    font-size: 13px;
+}
+
+/* responsividade footer */
+@media (max-width: 768px) {
+    footer {
+        padding: 30px 20px 15px;
+    }
+    .informacoes-loja {
+        flex-direction: column;
+        gap: 20px;
+    }
+    .informacoes-loja p {
+        font-size: 23px;
+    }
+    .direitos {
+        line-height: 1.6;
+    }
+}

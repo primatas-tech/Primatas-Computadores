@@ -8,7 +8,7 @@
     <link rel="icon"  type="image/png" href="../img/ificon.jpeg">
 </head>
 <body>
-   
+
 
      <header>
         <div class="menu">
@@ -28,11 +28,12 @@
     <div class="produto">
         <div class="espacoImg">
             <div id="imagem">
-            
+
             </div>
         </div>
 
         <div class="informacoes">
+
             <div class="DivNome">
                 <p id="nome"> </p>
             </div>
@@ -43,20 +44,21 @@
 
             <div class="DivDescricao">
                 <p id="textoDesc"></p>
-            </div>
 
-            <label for="quantidade">Quantidade</label>
-            <select name="quantidade" id="seletor">
-                <option value="1" id="quantidade">1</option>
-                <option value="2" id="quantidade">2</option>
-                <option value="3" id="quantidade">3</option>
-                <option value="4" id="quantidade">4</option>
-                <option value="5" id="quantidade">5</option>
-            </select>
+                <!-- Seletor de quantidade (mantido do arquivo atual) -->
+                <label for="quantidade">Quantidade</label>
+                <select name="quantidade" id="seletor">
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                </select>
 
-            <div class="btnCarrinho">
-                <button id="btnCarrinho">Adicionar ao Carrinho</button>
-                <!-- continuarei depois, foco no JS por enquanto -->
+                <div class="acoes-produto">
+                    <!-- Botão com ID correto para o JS funcionar -->
+                    <button type="button" id="btnCarrinho">Adicionar ao Carrinho</button>
+                </div>
             </div>
         </div>
 

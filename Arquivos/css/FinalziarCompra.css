@@ -1,0 +1,150 @@
+:root{
+    --fundo: rgb(31, 34, 34);
+    --fundo-card: rgb(42, 46, 47);
+    --borda: rgb(70, 74, 75);
+    --laranja: rgb(242, 107, 33);
+    --texto-suave: #b0b0b0;
+}
+
+/* base de tudo: 1rem passa a valer isso. Cresce com a tela, com piso e teto */
+html{
+    font-size: clamp(0.875rem, 0.75rem + 0.35vw, 1.125rem);
+}
+
+* {
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;
+    /* outline: 1px solid red;*/
+} 
+
+body{
+    background-color: var(--fundo);
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+p {
+    color: white;
+}
+  .menu{
+    background-color: rgb(74, 78, 78);
+  }
+.menu{
+    background-color: rgb( 31,34,34);
+    color: white;
+    padding: 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-left: 10px;
+}
+.marca H1{
+    font-size: 40px;
+    margin-bottom: 8px;
+   
+}
+.marca P{
+    font-size: 25px;
+    color: #b0b0b0;
+    margin: 0;
+}
+.acoes{
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    font-size: 25px ;
+    font-weight: bold;
+}
+
+.acoes A {
+    color: aliceblue;
+    text-decoration: none;
+}
+.acoes a:hover{
+    color: rgb(242,107,33);
+}
+.categorias{
+    display: flex;
+    gap: 30px;
+    padding: 15px;
+    align-items: center;
+    background-color: rgb( 31,34,34);
+
+}
+.categorias a{
+    color: #e0e0e0;
+    text-decoration: none;
+    font-size: 25px;
+    transition: color 0.3s ease;
+}
+.categorias a:hover{
+    color: rgb(242,107,33);
+
+}
+
+/* corpo do programa */
+
+.pagamento-pai {
+    display: flex;
+    margin-top: 5%;
+}
+
+.pagamento {
+    display: flex;
+    margin: auto;
+    width: 50%;
+    padding: 2%;
+    background-color: rgb(42, 46, 47);
+    border-radius: 5%;
+    border-style: none;
+}
+
+/* rodape */
+footer {
+    background-color: rgb(31, 34, 34);
+    color: #ffffff;
+    padding: 40px 50px 20px;
+    border-top: 3px solid rgb(242, 107, 33);
+}
+.informacoes-loja {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+.informacoes-loja h3 {
+    color: rgb(242, 107, 33);
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+.informacoes-loja p {
+    color: #c5c5c5;
+    font-size: 20px;
+    line-height: 1.8;
+}
+.direitos {
+    border-top: 1px solid #454545;
+    padding-top: 20px;
+    text-align: center;
+    color: #9999;
+    font-size: 13px;
+}
+
+/* responsividade footer */
+@media (max-width: 768px) {
+    footer {
+        padding: 30px 20px 15px;
+    }
+    .informacoes-loja {
+        flex-direction: column;
+        gap: 20px;
+    }
+    .informacoes-loja p {
+        font-size: 23px;
+    }
+    .direitos {
+        line-height: 1.6;
+    }
+}

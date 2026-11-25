@@ -3,14 +3,12 @@
     padding: 0px;
     box-sizing: border-box;
     /* outline: 1px solid red;*/
-} 
+}
 
 p {
     color: white;
 }
-  .menu{
-    background-color: rgb(74, 78, 78);
-  }
+
 .menu{
     background-color: rgb( 31,34,34);
     color: white;
@@ -23,7 +21,7 @@ p {
 .marca H1{
     font-size: 40px;
     margin-bottom: 8px;
-   
+
 }
 .marca P{
     font-size: 25px;
@@ -64,26 +62,30 @@ p {
 
 }
 
-.produto {
+
+   .produto {
     display: flex;
     background-color: rgb(31, 34, 34);
-    width: auto;
-    border-radius: 0;
+    width: 100%;
+    min-height: 80vh;
     flex-direction: row;
-    gap: 40px;
-    min-height: 100vh;
-    padding: 50px;
-    align-items: center ;
+    gap: 60px;
+    padding: 60px;
+    align-items: center;
 }
 
-.espacoImg {
+
+
+    .espacoImg {
+    display: flex;
     justify-content: center;
-    width: 100%;
-    flex-basis: 50%;
-    flex-shrink: 1;
-    flex-grow: 0;
-    aspect-ratio: 3 / 2;
+    align-items: center;
+    flex: 1;
+    min-width: 0;
+    aspect-ratio: 4 / 3;
+    max-height: 800px;
 }
+
 
 .informacoes {
     display: flex;
@@ -96,9 +98,10 @@ p {
 }
 
 #imagem {
-    align-self: flex;
-    aspect-ratio: 4 / 5;
-    display: flex;
+    width: 100%;
+    height: 100%;
+    max-height: 800px;
+    object-fit: contain;
 }
 
 #imagem img {
@@ -124,16 +127,17 @@ p {
 
 
 .DivPreco {
-    background-color: rgb(31, 34, 34);
+    background-color: rgb(31,34,34);
     display: block;
     height: fit-content;
     width: auto;
     font-size: 20px;
+
+
 }
 
-
 .DivDescricao {
-    background-color: rgb(31, 34, 34);
+    background-color: rgb(31,34,34);
     display: block;
     height: fit-content;
     width: auto;
@@ -147,7 +151,29 @@ p {
 #textoDesc{
     font-size: 1rem;
 }
+.acoes-produto button {
+    background-color: rgb(242, 107, 33);
+    color: white;
+    border: none;
+    padding: 16px 28px;
+    border-radius: 6px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
 
+.acoes-produto button:hover {
+    background-color: rgb(210, 85, 20);
+    transform: scale(1.03);
+}
+.acoes-produto{
+    margin-top: 15px;
+    display: flex;
+    align-items: center;
+}
+
+/* --- Seletor de quantidade (mantido do arquivo anterior) --- */
 label {
     color: white;
 }
@@ -155,6 +181,55 @@ label {
 #seletor {
     width: 15%;
     color: white;
-    background-color: rgb( 31,34,34);
-    border-color: rgb(242,107,33);
+    background-color: rgb(31, 34, 34);
+    border-color: rgb(242, 107, 33);
+}
+
+/* rodape */
+footer {
+    background-color: rgb(31, 34, 34);
+    color: #ffffff;
+    padding: 40px 50px 20px;
+    border-top: 3px solid rgb(242, 107, 33);
+}
+.informacoes-loja {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+.informacoes-loja h3 {
+    color: rgb(242, 107, 33);
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+.informacoes-loja p {
+    color: #c5c5c5;
+    font-size: 20px;
+    line-height: 1.8;
+}
+.direitos {
+    border-top: 1px solid #454545;
+    padding-top: 20px;
+    text-align: center;
+    color: #9999;
+    font-size: 13px;
+}
+
+/* responsividade footer */
+@media (max-width: 768px) {
+    footer {
+        padding: 30px 20px 15px;
+    }
+    .informacoes-loja {
+        flex-direction: column;
+        gap: 20px;
+    }
+    .informacoes-loja p {
+        font-size: 23px;
+    }
+    .direitos {
+        line-height: 1.6;
+    }
 }
