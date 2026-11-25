@@ -10,32 +10,47 @@ body{
     font-family: arial, sans-serif;
 }
 .hero-empresa{
+    
     min-height: 100vh;
     display: flex;
     align-items: center;
     padding: 80px;
-    justify-content: space-between;
-    gap: 50px;
+    justify-content: center;
+    overflow: hidden;
+    background-image: url("../img/setup2.jpeg");
+background-size: cover;
+background-position: center;
+background-repeat: no-repeat;
+}
+.hero-empresa::before{
+    content: "";
+    position: fixed;
+    inset: 0;
+    filter: blur(5px);
+    z-index: -1;
 }
 .imagem-hero{
-    flex: 1.2;
-    max-width: 750px;
+    flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
 }
 .imagem-hero img{
-    width: 100%;
-    height: auto;
-    display: block;
-    object-fit: contain;
-    transform: scale(1.7);
-    margin-right: 30px;
+    max-width: 600px;
+    max-height: 600px;
+ width: 100%;
+ height: auto;
+ object-fit: contain;
 }
 .conteudo-hero{
     max-width: 900px;
+    width: 100%;
+    text-align: center;
 }
 .Subtitulo{
     color: rgb(242,107,33);
-    font-size:14px ; 
+    font-size:20px ; 
     font-weight: bold;
     letter-spacing: 4px;
     margin-bottom: 24px;
@@ -53,9 +68,10 @@ body{
 }
 .descricao-hero{
     max-width: 600px;
-    font-size: 18px;
+    font-size: 25px;
     line-height: 1.8;
     margin-bottom: 32px;
+    margin: 0 auto 32px;
 
 }
 
@@ -276,53 +292,4 @@ body{
 
 .botao-catalogo:hover {
     background-color: rgb(204, 90, 25);
-}
-
-/* rodape */
-footer {
-    background-color: rgb(31, 34, 34);
-    color: #ffffff;
-    padding: 40px 50px 20px;
-    border-top: 3px solid rgb(242, 107, 33);
-}
-.informacoes-loja {
-    display: flex;
-    justify-content: space-between;
-    gap: 30px;
-    flex-wrap: wrap;
-    margin-bottom: 30px;
-}
-.informacoes-loja h3 {
-    color: rgb(242, 107, 33);
-    font-size: 18px;
-    margin-bottom: 12px;
-}
-.informacoes-loja p {
-    color: #c5c5c5;
-    font-size: 20px;
-    line-height: 1.8;
-}
-.direitos {
-    border-top: 1px solid #454545;
-    padding-top: 20px;
-    text-align: center;
-    color: #9999;
-    font-size: 13px;
-}
-
-/* responsividade footer */
-@media (max-width: 768px) {
-    footer {
-        padding: 30px 20px 15px;
-    }
-    .informacoes-loja {
-        flex-direction: column;
-        gap: 20px;
-    }
-    .informacoes-loja p {
-        font-size: 23px;
-    }
-    .direitos {
-        line-height: 1.6;
-    }
 }

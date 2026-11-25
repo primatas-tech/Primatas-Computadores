@@ -240,45 +240,6 @@ async function carregarProdutos() { // Carrega todos os objetos a partir do .jso
     return await resposta.json();
 }
 
-function footer() {
-    const conteiner = document.body;
-    if (!conteiner) {
-        return;
-    }
-
-    const rodape = document.createElement("footer");
-    
-    const card = document.createElement("div");
-    card.className = "informacoes-loja";
-
-    const div1 = document.createElement("div");
-
-    const nome = document.createElement("h3");
-    nome.textContent = "Primatas Computadores";
-
-    const desc = document.createElement("p");
-    desc.textContent = "Sua loja de computador e hardware";
-
-    div1.append(nome, desc);
-
-    const div2 = document.createElement("div");
-
-    const contato = document.createElement("h3");
-    const email = document.createElement("p");
-    contato.textContent = "Contato: ";
-    email.textContent = "Email: ";
-
-    div2.append(contato, email);
-
-    const direitos = document.createElement("p");
-    direitos.className = "direitos";
-    direitos.textContent = " 2026 Primatas Computadores. todos os direitos reservados.";
-    card.append(div1, div2);
-
-    rodape.append(card, direitos);
-    conteiner.appendChild(rodape);
-}
-
 async function main() { // Código inteiro do JS, que agora é assíncrono por causa do json
     const itens = await carregarProdutos();
 
@@ -316,7 +277,40 @@ async function main() { // Código inteiro do JS, que agora é assíncrono por c
         });
     }
 
-    footer();
+    const conteiner = document.body;
+    if (conteiner) {
+        const rodape = document.createElement("footer");
+
+        const card = document.createElement("div");
+        card.className = "informacoes-loja";
+
+        const div1 = document.createElement("div");
+
+        const nome = document.createElement("h3");
+        nome.textContent = "Primatas Computadores";
+
+        const desc = document.createElement("p");
+        desc.textContent = "Sua loja de computador e hardware";
+
+        div1.append(nome, desc);
+
+        const div2 = document.createElement("div");
+
+        const contato = document.createElement("h3");
+        const email = document.createElement("p");
+        contato.textContent = "Contato: ";
+        email.textContent = "Email: ";
+
+        div2.append(contato, email);
+
+        const direitos = document.createElement("p");
+        direitos.className = "direitos";
+        direitos.textContent = " 2026 Primatas Computadores. todos os direitos reservados.";
+        card.append(div1, div2);
+
+        rodape.append(card, direitos);
+        conteiner.appendChild(rodape);
+    }
 }
 
 const catalogo = new Map();
