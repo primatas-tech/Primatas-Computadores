@@ -277,39 +277,83 @@ async function main() { // Código inteiro do JS, que agora é assíncrono por c
         });
     }
 
-    const conteiner = document.body;
-    if (conteiner) {
-        const rodape = document.createElement("footer");
+    {
+        const conteiner = document.body;
+        if (conteiner) {
+            const rodape = document.createElement("footer");
 
-        const card = document.createElement("div");
-        card.className = "informacoes-loja";
+            const card = document.createElement("div");
+            card.className = "informacoes-loja";
 
-        const div1 = document.createElement("div");
+            const div1 = document.createElement("div");
 
-        const nome = document.createElement("h3");
-        nome.textContent = "Primatas Computadores";
+            const nome = document.createElement("h3");
+            nome.textContent = "Primatas Computadores";
 
-        const desc = document.createElement("p");
-        desc.textContent = "Sua loja de computador e hardware";
+            const desc = document.createElement("p");
+            desc.textContent = "Sua loja de computador e hardware";
 
-        div1.append(nome, desc);
+            div1.append(nome, desc);
 
-        const div2 = document.createElement("div");
+            const div2 = document.createElement("div");
 
-        const contato = document.createElement("h3");
-        const email = document.createElement("p");
-        contato.textContent = "Contato: ";
-        email.textContent = "Email: ";
+            const contato = document.createElement("h3");
+            const email = document.createElement("p");
+            contato.textContent = "Contato: ";
+            email.textContent = "Email: ";
 
-        div2.append(contato, email);
+            div2.append(contato, email);
 
-        const direitos = document.createElement("p");
-        direitos.className = "direitos";
-        direitos.textContent = " 2026 Primatas Computadores. todos os direitos reservados.";
-        card.append(div1, div2);
+            const direitos = document.createElement("p");
+            direitos.className = "direitos";
+            direitos.textContent = " 2026 Primatas Computadores. todos os direitos reservados.";
+            card.append(div1, div2);
 
-        rodape.append(card, direitos);
-        conteiner.appendChild(rodape);
+            rodape.append(card, direitos);
+            conteiner.appendChild(rodape);
+        }
+    }
+
+    
+    {
+        const conteiner = document.querySelector(".header");
+        if (conteiner) {
+            const menu = document.createElement("div");
+            menu.className = "menu";
+
+            const marca = document.createElement("div");
+            marca.className = "marca";
+
+            const marca_nome = document.createElement("h1");
+            const texto = document.createElement("p");
+            marca_nome.textContent = "Primatas Computadores";
+            texto.textContent = "Identidade Personalizada";
+            marca.append(marca_nome, texto);
+            
+            const acoes = document.createElement("div");
+            acoes.className = "acoes";
+            
+            const carrinho = document.createElement("a");
+            carrinho.href = "Carrinho.html";
+            carrinho.textContent = "Carrinho";
+            acoes.appendChild(carrinho);
+
+            menu.append(marca, acoes);
+
+            const categorias = document.createElement("nav");
+            categorias.className = "categorias";
+
+            const inicio = document.createElement("a");
+            const sobre_nos = document.createElement("a");
+            
+            inicio.href = "../index.html";
+            inicio.textContent = "Inicio";
+            sobre_nos.href = "QuemSomos.html";
+            sobre_nos.textContent = "Sobre Nós";
+            categorias.append(inicio, sobre_nos);
+
+            conteiner.append(menu, categorias);
+        }
     }
 }
 
