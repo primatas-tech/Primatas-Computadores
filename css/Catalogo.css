@@ -122,3 +122,20 @@ footer {
     height: 180px;
     object-fit: contain;
 }
+
+/* etiqueta de categoria (aparece só na aba "Todas") */
+.categoria_etiqueta{
+    display: flex;
+    justify-content: center;
+    margin: 14px 0 8px;
+}
+.categoria_etiqueta p{
+    background-color: var(--laranja);
+    color: var(--fundo);
+    padding: 4px 14px;
+    border-radius: 999px;
+    font: 700 12px Arial, sans-serif;
+    letter-spacing: 0.04em;
+    text-transform: capitalize;
+    line-height: 1.4;
+}
