@@ -94,7 +94,8 @@
     }
 
     .marca P {
-        display: none;
+        font-size: 14px;
+        margin-top: 4px;
     }
 
     .categorias {
