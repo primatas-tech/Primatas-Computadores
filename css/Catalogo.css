@@ -160,10 +160,11 @@ footer {
     white-space: nowrap;
     padding: 16px 28px;
     border: none;
+    border-top: 3px solid var(--laranja);      /* linha de cima */
     border-bottom: 3px solid var(--laranja);   /* sublinhado */
     background-color: transparent;
     color: white;
-    font: 700 16px Arial, sans-serif;
+    font: 400 16px Arial, sans-serif;
     cursor: pointer;
     transition: background-color 0.3s ease;
 }
