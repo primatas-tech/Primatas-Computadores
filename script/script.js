@@ -194,6 +194,50 @@ class Produto {
         card.append(foto, info);
         conteiner.appendChild(card);
     }
+
+    cardCatalogo() {
+        const conteiner = document.querySelector(".catalogo-produtos");
+        if (!conteiner) {
+            return;
+        }
+
+        const card = document.createElement("div");
+        card.className = "produto";
+
+        let foto = 0;
+        const url = location.pathname;
+        foto = new Imagem(this.nf, "../" + this.cf);
+        const imagem = foto.criarElemento();
+
+        const nome_produto = document.createElement("h3");
+        nome_produto.textContent = this.nome;
+
+        const preco_p = document.createElement("p");
+        preco_p.className = "preco";
+        preco_p.textContent = formatarValor(this.preco);
+
+        const link = document.createElement("a");
+        link.href = "/pages/Produto.html?id=" + this.chave;
+        link.textContent = "ver produto";
+
+        const aba = document.querySelector(".aba.ativa");
+        if (aba && aba.dataset.categoria === "geral") {
+            const categoria_etiqueta = document.createElement("div");
+            categoria_etiqueta.className = "categoria_etiqueta";
+
+            const categoria_p = document.createElement("p");
+            categoria_p.textContent = this.categoria;
+
+            categoria_etiqueta.appendChild(categoria_p);
+
+            card.append(imagem, categoria_etiqueta, nome_produto, preco_p, link);
+        }
+        else {
+            card.append(imagem, nome_produto, preco_p, link);
+        }
+
+        conteiner.appendChild(card);
+    }
 };
 
 function registrarNoCarrinho() {
@@ -264,14 +308,14 @@ async function carregarProdutos() { // Carrega todos os objetos a partir do .jso
 }
 
 function carregarCatalogo(categoria) {
-    const conteiner = document.querySelector("#lista-produtos");
+    const conteiner = document.querySelector(".catalogo-produtos");
     if (!conteiner) {
         return;
     }
     conteiner.innerHTML = "";
     for (const [chave, produto] of catalogo) {
         if (categoria === "geral" || produto.categoria === categoria) {
-            produto.criarCard();
+            produto.cardCatalogo();
         }
     }
 }
@@ -282,7 +326,7 @@ async function main() { // Código inteiro do JS, que agora é assíncrono por c
     const f_compra = document.querySelector(".pagamento-pai");
     if (!f_compra) {
         for (const p of itens) {
-            catalogo.set(p.id, new Produto(p.nome, p.preco, p.desc, p.nomeFoto, p.caminhoFoto, p.id))
+            catalogo.set(p.id, new Produto(p.nome, p.preco, p.desc, p.nomeFoto, p.caminhoFoto, p.id, p.categoria))
         }
     }
     registrarNoCarrinho();

@@ -73,7 +73,7 @@ footer {
 
 /*cards de produtos*/
 
-#lista-produtos{
+.catalogo-produtos{
     display: flex;
     flex-wrap: wrap;
     gap: 25px;
