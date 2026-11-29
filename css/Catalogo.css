@@ -139,3 +139,49 @@ footer {
     text-transform: capitalize;
     line-height: 1.4;
 }
+
+/* abas de categoria */
+.catalogo-abas{
+    display: flex;
+    width: 100%;
+    margin-bottom: 30px;
+    background-color: var(--fundo);
+    overflow-x: auto;                 /* celular: rola para o lado */
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;            /* esconde a barra de rolagem */
+}
+.catalogo-abas::-webkit-scrollbar{
+    display: none;
+}
+.aba{
+    flex: 1 0 auto;                   /* ocupa a linha toda, sem encolher abaixo do texto */
+    scroll-snap-align: start;
+    white-space: nowrap;
+    padding: 16px 28px;
+    border: none;
+    border-bottom: 3px solid var(--laranja);   /* sublinhado */
+    background-color: transparent;
+    color: white;
+    font: 700 16px Arial, sans-serif;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+.aba + .aba{
+    border-left: 2px solid var(--laranja);     /* listra separando os itens */
+}
+.aba:hover,
+.aba.ativa{
+    background-color: var(--fundo-card);
+}
+.aba:focus-visible{
+    outline: 2px solid white;
+    outline-offset: -5px;
+}
+
+@media (max-width: 768px){
+    .aba{
+        padding: 14px 22px;
+        font-size: 15px;
+    }
+}
