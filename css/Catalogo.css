@@ -131,7 +131,7 @@ footer {
 }
 .categoria_etiqueta p{
     background-color: var(--laranja);
-    color: var(--fundo);
+    color: white;
     padding: 4px 14px;
     border-radius: 999px;
     font: 700 12px Arial, sans-serif;
