@@ -145,7 +145,7 @@ footer {
     display: flex;
     width: 100%;
     margin-bottom: 30px;
-    background-color: var(--fundo);
+    background-color: var(--fundo-escuro);
     overflow-x: auto;                 /* celular: rola para o lado */
     -webkit-overflow-scrolling: touch;
     scroll-snap-type: x proximity;

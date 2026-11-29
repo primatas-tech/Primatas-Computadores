@@ -1,10 +1,13 @@
 /* Header compartilhado - usado em Produto, Carrinho, Catalogo, FinalizarCompra */
+:root {
+    --fundo-escuro: rgb(20, 22, 22);   /* tom mais escuro: cabeçalho e abas */
+}
+
 .header {
-    --header-fundo: rgb(20, 22, 22);   /* tom mais escuro que o fundo da página */
     --px: 40px;                        /* margem lateral única: alinha título, links e carrinho */
     display: block;
     width: 100%;
-    background-color: var(--header-fundo);
+    background-color: var(--fundo-escuro);
     font-family: Arial, Helvetica, sans-serif;
 }
 
