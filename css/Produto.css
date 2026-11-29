@@ -1,8 +1,26 @@
+:root{
+    --fundo: rgb(31, 34, 34);
+    --fundo-card: rgb(42, 46, 47);
+    --borda: rgb(70, 74, 75);
+    --laranja: rgb(242, 107, 33);
+    --texto-suave: #b0b0b0;
+}
+
+/* base de tudo: 1rem passa a valer isso. Cresce com a tela, com piso e teto */
+html{
+    font-size: clamp(0.875rem, 0.75rem + 0.35vw, 1.125rem);
+}
+
 * {
     margin: 0px;
     padding: 0px;
     box-sizing: border-box;
     /* outline: 1px solid red;*/
+}
+
+body{
+    background-color: var(--fundo);
+    color: white;
 }
 
 p {

@@ -1,4 +1,9 @@
 /* Header compartilhado - usado em Produto, Carrinho, Catalogo, FinalizarCompra */
+.header {
+    display: block;
+    width: 100%;
+}
+
 .menu {
     background-color: rgb(31, 34, 34);
     color: white;

@@ -5,7 +5,8 @@
         "preco": 238.92,
         "desc": "Gabinete gamer da marca Pichau de altíssima qualidade",
         "nomeFoto": "Gabinete de PC",
-        "caminhoFoto": "img/gabinete.jpeg"
+        "caminhoFoto": "img/gabinete.jpeg",
+        "categoria": "periferico"
     },
 
     {
@@ -14,7 +15,8 @@
         "preco": 569.87,
         "desc": "Processador Ryzen 9 de 134 threads e 98 núcleos",
         "nomeFoto": "AMD Ryzen",
-        "caminhoFoto": "img/processador.jpg"
+        "caminhoFoto": "img/processador.jpg",
+        "categoria": "componente"
     },
 
     {
@@ -23,7 +25,8 @@
         "preco": 128.90,
         "desc": "Mouse com hipersensibilidade",
         "nomeFoto": "Mouse gamer",
-        "caminhoFoto": "img/mouse.jpeg"
+        "caminhoFoto": "img/mouse.jpeg",
+        "categoria": "periferico"
     },
 
     {
@@ -32,7 +35,8 @@
         "preco": 89.70,
         "desc": "Headset da JBL",
         "nomeFoto": "Fone sem fio",
-        "caminhoFoto": "img/headset.jpeg"
+        "caminhoFoto": "img/headset.jpeg",
+        "categoria": "acessorio"
     },
 
     {
@@ -41,7 +45,8 @@
         "preco": 46.90,
         "desc": "Mousepad confortável para jogos",
         "nomeFoto": "Mousepad",
-        "caminhoFoto": "img/mousepad.jpeg"
+        "caminhoFoto": "img/mousepad.jpeg",
+        "categoria": "acessorio"
     },
     
     {
@@ -50,6 +55,7 @@
         "preco": 890.86,
         "desc": "Teclado com LED embutido",
         "nomeFoto": "Teclado LGBT",
-        "caminhoFoto": "img/teclado-gamer.jpeg"
+        "caminhoFoto": "img/teclado-gamer.jpeg",
+        "categoria": "periferico"
     }
 ]

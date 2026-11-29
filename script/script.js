@@ -29,6 +29,16 @@ function mudarQuant(id, variacao) {
     carregarCarrinho();
 }
 
+/* function criarImagem(imagem, nf, cf) {
+    const url = location.pathname;
+    if (url == "/index.html") {
+        imagem = new Imagem(nf, cf)
+    }
+    else {
+        imagem = new Imagem(nf, "../" + cf);
+    }
+} */
+
 class Imagem {
     constructor(nome, caminho) {
         this.nome = nome;
@@ -53,13 +63,14 @@ class Imagem {
 };
 
 class Produto {
-    constructor(nome, preco, desc, nomeFoto, caminhoFoto, chave) {
+    constructor(nome, preco, desc, nomeFoto, caminhoFoto, chave, categoria) {
         this.nome = nome;
         this.preco = preco;
         this.desc = desc;
         this.nf = nomeFoto;
         this.cf = caminhoFoto;
-        this.chave = chave
+        this.chave = chave;
+        this.categoria = categoria;
     }
 
     descricao() { // Exibe o produto com suas informações na página produto
@@ -69,12 +80,12 @@ class Produto {
             return;
         }
         const url = location.pathname;
-        if (url == "/Arquivos/index.html") {
+        if (url == "/index.html") {
             imagem = new Imagem(this.nf, this.cf)
         }
         else {
             imagem = new Imagem(this.nf, "../" + this.cf);
-        } // Verifica em qual página está para ir a pasta de imagens de forma certa
+        }  // Verifica em qual página está para ir a pasta de imagens de forma certa
 
         const foto = imagem;
         foto.exibir("imagem");
@@ -92,7 +103,14 @@ class Produto {
         }
         const card = document.createElement("div");
         card.className = "produto";
-        const foto = new Imagem(this.nf, this.cf);
+        let foto = 0;
+        const url = location.pathname;
+        if (url == "/index.html") {
+            foto = new Imagem(this.nf, this.cf)
+        }
+        else {
+            foto = new Imagem(this.nf, "../" + this.cf);
+        }    
         const imagem = foto.criarElemento();
         const nome_produto = document.createElement("h3");
         nome_produto.textContent = this.nome;
@@ -100,7 +118,7 @@ class Produto {
         preco_p.className = "preco";
         preco_p.textContent = formatarValor(this.preco);
         const link = document.createElement("a");
-        link.href = "pages/Produto.html?id=" + this.chave;
+        link.href = "/pages/Produto.html?id=" + this.chave;
         link.textContent = "ver produto";
         card.append(imagem, nome_produto, preco_p, link);
         conteiner.appendChild(card);
@@ -225,9 +243,14 @@ function carregarCarrinho() {
 async function carregarProdutos() { // Carrega todos os objetos a partir do .json
     const conteiner = document.querySelector("#imagem"); // Verifica se está na página produto ou na página carrinho
     const carrinho = document.querySelector(".itens-carrinho");
+    const catalogo = document.querySelector(".catalogo");
+    const f_compra = document.querySelector(".pagamento-pai");
     let resposta = 0;
-    if (conteiner || carrinho) {
+    if (conteiner || carrinho || catalogo) {
         resposta = await fetch("../script/produtos.json"); 
+    }
+    else if (f_compra) {
+        return;
     }
     else {
         resposta = await fetch("script/produtos.json");
@@ -240,11 +263,27 @@ async function carregarProdutos() { // Carrega todos os objetos a partir do .jso
     return await resposta.json();
 }
 
+function carregarCatalogo(categoria) {
+    const conteiner = document.querySelector("#lista-produtos");
+    if (!conteiner) {
+        return;
+    }
+    conteiner.innerHTML = "";
+    for (const [chave, produto] of catalogo) {
+        if (categoria === "geral" || produto.categoria === categoria) {
+            produto.criarCard();
+        }
+    }
+}
+
 async function main() { // Código inteiro do JS, que agora é assíncrono por causa do json
     const itens = await carregarProdutos();
 
-    for (const p of itens) {
-        catalogo.set(p.id, new Produto(p.nome, p.preco, p.desc, p.nomeFoto, p.caminhoFoto, p.id))
+    const f_compra = document.querySelector(".pagamento-pai");
+    if (!f_compra) {
+        for (const p of itens) {
+            catalogo.set(p.id, new Produto(p.nome, p.preco, p.desc, p.nomeFoto, p.caminhoFoto, p.id))
+        }
     }
     registrarNoCarrinho();
     const id = receberParametro("id");
@@ -253,12 +292,15 @@ async function main() { // Código inteiro do JS, que agora é assíncrono por c
         produto.descricao();
     }
 
-    const destaques = ["gabinete", "mouse", "processador"];
-    for (const i of destaques) {
-        const item = catalogo.get(i);
-        if (item) {
-            item.criarCard();
-        } 
+    const principal = document.querySelector(".destaque");
+    if (principal) {
+        const destaques = ["gabinete", "mouse", "processador"];
+        for (const i of destaques) {
+            const item = catalogo.get(i);
+            if (item) {
+                item.criarCard();
+            } 
+        }
     }
 
     carregarCarrinho();
@@ -277,83 +319,93 @@ async function main() { // Código inteiro do JS, que agora é assíncrono por c
         });
     }
 
-    {
-        const conteiner = document.body;
-        if (conteiner) {
-            const rodape = document.createElement("footer");
 
-            const card = document.createElement("div");
-            card.className = "informacoes-loja";
+    const footer = document.body;
+    if (footer) {
+        const rodape = document.createElement("footer");
 
-            const div1 = document.createElement("div");
+        const card = document.createElement("div");
+        card.className = "informacoes-loja";
 
-            const nome = document.createElement("h3");
-            nome.textContent = "Primatas Computadores";
+        const div1 = document.createElement("div");
 
-            const desc = document.createElement("p");
-            desc.textContent = "Sua loja de computador e hardware";
+        const nome = document.createElement("h3");
+        nome.textContent = "Primatas Computadores";
 
-            div1.append(nome, desc);
+        const desc = document.createElement("p");
+        desc.textContent = "Sua loja de computador e hardware";
 
-            const div2 = document.createElement("div");
+        div1.append(nome, desc);
 
-            const contato = document.createElement("h3");
-            const email = document.createElement("p");
-            contato.textContent = "Contato: ";
-            email.textContent = "Email: ";
+        const div2 = document.createElement("div");
 
-            div2.append(contato, email);
+        const contato = document.createElement("h3");
+        const email = document.createElement("p");
+        contato.textContent = "Contato: ";
+        email.textContent = "Email: ";
 
-            const direitos = document.createElement("p");
-            direitos.className = "direitos";
-            direitos.textContent = " 2026 Primatas Computadores. todos os direitos reservados.";
-            card.append(div1, div2);
+        div2.append(contato, email);
 
-            rodape.append(card, direitos);
-            conteiner.appendChild(rodape);
-        }
+        const direitos = document.createElement("p");
+        direitos.className = "direitos";
+        direitos.textContent = " 2026 Primatas Computadores. todos os direitos reservados.";
+        card.append(div1, div2);
+
+        rodape.append(card, direitos);
+        footer.appendChild(rodape);
     }
 
+
     
-    {
-        const conteiner = document.querySelector(".header");
-        if (conteiner) {
-            const menu = document.createElement("div");
-            menu.className = "menu";
+    const cabecalho = document.querySelector(".header");
+    if (cabecalho) {
+        const menu = document.createElement("div");
+        menu.className = "menu";
 
-            const marca = document.createElement("div");
-            marca.className = "marca";
+        const marca = document.createElement("div");
+        marca.className = "marca";
 
-            const marca_nome = document.createElement("h1");
-            const texto = document.createElement("p");
-            marca_nome.textContent = "Primatas Computadores";
-            texto.textContent = "Identidade Personalizada";
-            marca.append(marca_nome, texto);
-            
-            const acoes = document.createElement("div");
-            acoes.className = "acoes";
-            
-            const carrinho = document.createElement("a");
-            carrinho.href = "Carrinho.html";
-            carrinho.textContent = "Carrinho";
-            acoes.appendChild(carrinho);
+        const marca_nome = document.createElement("h1");
+        const texto = document.createElement("p");
+        marca_nome.textContent = "Primatas Computadores";
+        texto.textContent = "Identidade Personalizada";
+        marca.append(marca_nome, texto);
+        
+        const acoes = document.createElement("div");
+        acoes.className = "acoes";
+        
+        const carrinho = document.createElement("a");
+        carrinho.href = "Carrinho.html";
+        carrinho.textContent = "Carrinho";
+        acoes.appendChild(carrinho);
 
-            menu.append(marca, acoes);
+        menu.append(marca, acoes);
 
-            const categorias = document.createElement("nav");
-            categorias.className = "categorias";
+        const categorias = document.createElement("nav");
+        categorias.className = "categorias";
 
-            const inicio = document.createElement("a");
-            const sobre_nos = document.createElement("a");
-            
-            inicio.href = "../index.html";
-            inicio.textContent = "Inicio";
-            sobre_nos.href = "QuemSomos.html";
-            sobre_nos.textContent = "Sobre Nós";
-            categorias.append(inicio, sobre_nos);
+        const inicio = document.createElement("a");
+        const sobre_nos = document.createElement("a");
+        
+        inicio.href = "../index.html";
+        inicio.textContent = "Inicio";
+        sobre_nos.href = "QuemSomos.html";
+        sobre_nos.textContent = "Sobre Nós";
+        categorias.append(inicio, sobre_nos);
 
-            conteiner.append(menu, categorias);
-        }
+        cabecalho.append(menu, categorias);
+    }
+
+    const catalogo_page = document.querySelector(".catalogo");
+    if (catalogo_page) {
+        carregarCatalogo("geral");
+        document.querySelectorAll(".aba").forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.querySelector(".aba.ativa")?.classList.remove("ativa");
+                btn.classList.add("ativa");
+                carregarCatalogo(btn.dataset.categoria);
+            })
+        });
     }
 }
 

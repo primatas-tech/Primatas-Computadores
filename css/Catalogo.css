@@ -1,3 +1,16 @@
+:root{
+    --fundo: rgb(31, 34, 34);
+    --fundo-card: rgb(42, 46, 47);
+    --borda: rgb(70, 74, 75);
+    --laranja: rgb(242, 107, 33);
+    --texto-suave: #b0b0b0;
+}
+
+/* base de tudo: 1rem passa a valer isso. Cresce com a tela, com piso e teto */
+html{
+    font-size: clamp(0.875rem, 0.75rem + 0.35vw, 1.125rem);
+}
+
 *{
     padding: 0;
     margin: 0;
@@ -5,7 +18,7 @@
 }
 
 body{
-    background-color: rgb( 31,34,34);
+    background-color: var(--fundo);
     color: white;
 }
 
@@ -58,5 +71,54 @@ footer {
     }
 }
 
-/*estrutura do site*/
+/*cards de produtos*/
 
+#lista-produtos{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    justify-content: center;
+    align-items: stretch;
+}
+.produto{
+    width: 250px;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    color: white;
+    background-color: rgb( 42,45,45);
+    border: 1px solid #444;
+}
+.preco{
+    font-size:20px ;
+    font-weight: bold;
+    color: #e87500;
+    margin: 15px;
+
+}
+.produto a {
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    height: 30px;
+    width: 100%;
+    background-color: rgb(242,107,33);
+    color: white;
+    text-decoration: none;
+    font: 13.333px Arial, sans-serif;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+.produto a:hover{
+    background-color: #cc7000;
+}
+
+.produto img{
+    width: 100%;
+    height: 180px;
+    object-fit: contain;
+}
