@@ -412,7 +412,7 @@ async function main() { // Código inteiro do JS, que agora é assíncrono por c
         const marca_nome = document.createElement("h1");
         const texto = document.createElement("p");
         marca_nome.textContent = "Primatas Computadores";
-        texto.textContent = "Identidade Personalizada";
+        texto.textContent = "Seu setup começa aqui";
         marca.append(marca_nome, texto);
         
         const acoes = document.createElement("div");
