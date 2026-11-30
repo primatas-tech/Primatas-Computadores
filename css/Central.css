@@ -383,50 +383,66 @@ footer{
     .imagem-destaque img{
         max-width: 100%;
     }
-    .menu {
-        padding: 25px 15px;
-        flex-direction: row;
-        justify-content: space-between;
-        gap: 12px;
+    /* cabeçalho no celular: .menu vira "transparente" (display: contents)
+       para o título ocupar a 1ª linha e os links + carrinho dividirem a 2ª */
+    header {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        grid-template-areas:
+            "marca marca"
+            "links carrinho";
+        align-items: center;
     }
-     .marca{
-        gap: 5px;
+
+    .menu {
+        display: contents;
+    }
+
+    .marca {
+        grid-area: marca;
+        gap: 12px;
         min-width: 0;
-     }
+        padding: 16px 16px 8px;
+    }
+
     .logo-loja {
-        width: 60px;
-        height: 60px;
+        width: 48px;
+        max-width: 48px;
+        height: 48px;
     }
 
     .marca h1 {
-        font-size: 30px;
+        font-size: 20px;
+        margin-bottom: 2px;
     }
 
     .marca p {
-        font-size: 28px;
-    }
-
-    .acoes {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 14px;
-        font-size: 20px;
-        flex-direction: column;
-        align-items: flex-end;
+        font-size: 13px;
     }
 
     .categorias {
+        grid-area: links;
         margin-left: 0;
-        justify-content: space-around;
-        flex-wrap: wrap;
-        gap: 0x;
-        padding: 15px 10px;
+        justify-content: flex-start;
+        gap: 18px;
+        padding: 0 16px;
     }
 
-    .categorias a {
-        font-size: 27px;
-       padding: 8px 5px;
+    .categorias a,
+    .acoes a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        font-size: 16px;
     }
+
+    .acoes {
+        grid-area: carrinho;
+        padding: 0 16px 0 0;
+        font-size: 16px;
+        font-weight: bold;
+    }
+
     .produtos,
     .ofertas,
     .vantagens {
@@ -461,4 +477,20 @@ footer{
 .direitos {
     line-height: 1.6;
 }
+}
+
+@media(max-width :380px){
+    .logo-loja {
+        width: 40px;
+        max-width: 40px;
+        height: 40px;
+    }
+
+    .marca h1 {
+        font-size: 17px;
+    }
+
+    .categorias {
+        gap: 14px;
+    }
 }
