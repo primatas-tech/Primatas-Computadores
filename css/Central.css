@@ -54,7 +54,7 @@ header{
     display: flex;
     justify-content: space-between;
     gap: 24px;
-    font-size: 20px ;
+    font-size: 28px;
 }
 
 .acoes A {
