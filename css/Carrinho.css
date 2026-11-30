@@ -294,3 +294,17 @@ footer {
         line-height: 1.6;
     }
 }
+
+/* carrinho vazio */
+
+.vazio {
+    margin: auto;
+    margin-top: 10%;
+    display: flex;
+    font-size: x-large;
+}
+
+.vazio p {
+    color: #5c5c5c;
+    font-weight: bold;
+}

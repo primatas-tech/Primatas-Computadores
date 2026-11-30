@@ -264,6 +264,15 @@ function carregarCarrinho() {
     }
     conteiner.innerHTML = "";
     const carrinho = JSON.parse(localStorage.getItem("carrinho-produto")) ?? {};
+    if (Object.keys(carrinho).length === 0) {
+        const paragrafo = document.createElement("p");
+        paragrafo.textContent = "Seu carrinho está vazio";
+
+        const divParagrafo = document.createElement("div");
+        divParagrafo.className = "vazio";
+        divParagrafo.appendChild(paragrafo);
+        conteiner.appendChild(divParagrafo);
+    }
     let tot = 0;
     const frete = document.querySelector("#frete");
     frete.textContent = formatarValor(0);
@@ -273,7 +282,6 @@ function carregarCarrinho() {
         tot += obj.preco * quant;
     }
     const subtotal = document.querySelector("#subtotal");
-    // const verificar = document.querySelector(".info");
     subtotal.textContent = formatarValor(tot);
     const total = document.querySelector("#total");
     if (tot > 0) {
