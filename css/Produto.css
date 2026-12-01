@@ -151,6 +151,54 @@ label {
     border-color: rgb(242, 107, 33);
 }
 
+/* --- Toast (aviso "produto adicionado ao carrinho") --- */
+
+/* 1) Estado inicial: o JS cria o toast com a classe "esconder".
+      Ele fica fixo no canto da tela, invisível e um pouco mais abaixo. */
+.esconder {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 1000;
+    max-width: 320px;
+    padding: 14px 20px;
+    background-color: var(--fundo-card);
+    border: 1px solid var(--borda);
+    border-left: 5px solid var(--laranja);
+    border-radius: 6px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+    opacity: 0;
+    transform: translateY(20px);
+    pointer-events: none; /* invisível não pode bloquear cliques */
+}
+
+.esconder p {
+    font-size: 1rem;
+    line-height: 1.4;
+}
+
+/* 2) Estado final: o JS adiciona "mostrar" logo depois (por isso o
+      "void toast.offsetWidth", que força o navegador a registrar o
+      estado inicial antes). A animação faz tudo: entra, espera e sai. */
+.esconder.mostrar {
+    animation: toast-ciclo 3.5s ease forwards;
+}
+
+@keyframes toast-ciclo {
+    0%   { opacity: 0; transform: translateY(20px); }
+    10%  { opacity: 1; transform: translateY(0); }
+    85%  { opacity: 1; transform: translateY(0); }
+    100% { opacity: 0; transform: translateY(20px); }
+}
+
+@media (max-width: 768px) {
+    .esconder {
+        left: 16px;
+        right: 16px;
+        max-width: none;
+    }
+}
+
 /* rodape */
 footer {
     background-color: rgb(31, 34, 34);
