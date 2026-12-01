@@ -230,7 +230,7 @@ class Produto {
     }
 };
 
-function notificar(id_produto) {
+function notificar(id_produto, opcao = 1) {
     const conteiner = document.body;
     const verificar = document.querySelector(".mostrar");
     if (!conteiner || verificar) {
@@ -241,7 +241,14 @@ function notificar(id_produto) {
 
     const mensagem = document.createElement("p");
     const produto_nome = catalogo.get(id_produto);
-    mensagem.textContent = `${produto_nome.nome} foi adicionado ao carrinho`
+    if (opcao == 1 || opcao == 2) {
+        if (opcao == 1) {
+            mensagem.textContent = `${produto_nome.nome} foi adicionado ao carrinho`;
+        }
+        else if (opcao == 2) {
+            mensagem.textContent = "Seu carrinho está vazio";
+        }
+    }
 
     toast.appendChild(mensagem);
     conteiner.appendChild(toast);
@@ -372,16 +379,23 @@ async function main() { // Código inteiro do JS, que agora é assíncrono por c
     carregarCarrinho();
     const btn = document.getElementById("finalizar-compra");
     if (btn) {
-        btn.addEventListener('click', () => {
-        localStorage.removeItem("carrinho-produto");
-        const limpar_carrinho = document.querySelector(".itens-carrinho");
-        const limpar_preco = document.querySelector(".total-valor");
-        const limpar_subtotal = document.querySelector("#subtotal");
-        const limpar_frete = document.querySelector("#frete");
-        limpar_carrinho.innerHTML = "";
-        limpar_preco.textContent = formatarValor(0);
-        limpar_subtotal.textContent = formatarValor(0);
-        limpar_frete.textContent = formatarValor(0);
+        btn.addEventListener('click', () => {   
+            const carrinho = JSON.parse(localStorage.getItem("carrinho-produto")) ?? {};
+            if (Object.keys(carrinho).length != 0) {
+                btn.href = "FinalizarCompra.html";
+            }
+            else {
+                notificar(0, 2);
+            }
+            localStorage.removeItem("carrinho-produto");
+            const limpar_carrinho = document.querySelector(".itens-carrinho");
+            const limpar_preco = document.querySelector(".total-valor");
+            const limpar_subtotal = document.querySelector("#subtotal");
+            const limpar_frete = document.querySelector("#frete");
+            limpar_carrinho.innerHTML = "";
+            limpar_preco.textContent = formatarValor(0);
+            limpar_subtotal.textContent = formatarValor(0);
+            limpar_frete.textContent = formatarValor(0);
         });
     }
 
