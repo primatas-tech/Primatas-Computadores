@@ -383,19 +383,19 @@ async function main() { // Código inteiro do JS, que agora é assíncrono por c
             const carrinho = JSON.parse(localStorage.getItem("carrinho-produto")) ?? {};
             if (Object.keys(carrinho).length != 0) {
                 btn.href = "FinalizarCompra.html";
+                localStorage.removeItem("carrinho-produto");
+                const limpar_carrinho = document.querySelector(".itens-carrinho");
+                const limpar_preco = document.querySelector(".total-valor");
+                const limpar_subtotal = document.querySelector("#subtotal");
+                const limpar_frete = document.querySelector("#frete");
+                limpar_carrinho.innerHTML = "";
+                limpar_preco.textContent = formatarValor(0);
+                limpar_subtotal.textContent = formatarValor(0);
+                limpar_frete.textContent = formatarValor(0);
             }
             else {
                 notificar(0, 2);
             }
-            localStorage.removeItem("carrinho-produto");
-            const limpar_carrinho = document.querySelector(".itens-carrinho");
-            const limpar_preco = document.querySelector(".total-valor");
-            const limpar_subtotal = document.querySelector("#subtotal");
-            const limpar_frete = document.querySelector("#frete");
-            limpar_carrinho.innerHTML = "";
-            limpar_preco.textContent = formatarValor(0);
-            limpar_subtotal.textContent = formatarValor(0);
-            limpar_frete.textContent = formatarValor(0);
         });
     }
 
