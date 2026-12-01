@@ -232,7 +232,8 @@ class Produto {
 
 function notificar(id_produto) {
     const conteiner = document.body;
-    if (!conteiner) {
+    const verificar = document.querySelector(".mostrar");
+    if (!conteiner || verificar) {
         return;
     }
     const toast = document.createElement("div");
@@ -246,6 +247,7 @@ function notificar(id_produto) {
     conteiner.appendChild(toast);
     void toast.offsetWidth;
     toast.classList.add("mostrar");
+    setTimeout(() => toast.remove(), 3500);
 }
 
 function registrarNoCarrinho() {
@@ -420,7 +422,7 @@ async function main() { // Código inteiro do JS, que agora é assíncrono por c
 
         const toastConteiner = document.createElement("div");
         toastConteiner.id = "toast-conteiner";
-        document.body.appe
+        document.body.appendChild(toastConteiner);
     }
 
 
