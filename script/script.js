@@ -439,7 +439,6 @@ async function main() { // Código inteiro do JS, que agora é assíncrono por c
         document.body.appendChild(toastConteiner);
     }
 
-
     
     const cabecalho = document.querySelector(".header");
     if (cabecalho) {

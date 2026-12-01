@@ -3,23 +3,107 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Finalizar pagamento</title>
     <link rel="stylesheet" href="../css/FinalziarCompra.css">
     <link rel="stylesheet" href="../css/header.css">
-    <link rel="icon"  type="image/png" href="../img/ificon.jpeg">
+    <link rel="icon" type="image/png" href="../img/ificon.jpeg">
 </head>
 <body>
-    <header class="header">
-        <!-- inserção por JS -->
-    </header>
-    
-    <section class="pagamento-pai">
-        <div class="pagamento">
-            Lorem ipsum dolor sit amet, consectetur adipisicing elit. Eos ad tempora corporis, pariatur enim esse voluptas dolore doloribus fuga perferendis consectetur, quod quam error inventore! Dolorum unde sequi voluptatem eveniet?
-        </div>
-    </section>
+    <header class="header"><!-- inserção por JS --></header>
 
+    <main class="checkout">
+        <form class="checkout-form" id="form-pagamento">
+            <section class="painel endereco">
+                <h1>Endereço de entrega</h1>
+                <div class="campo">
+                    <label for="nome">Nome completo</label>
+                    <input id="nome" name="nome" autocomplete="name" placeholder="Nome e sobrenome" required>
+                </div>
+                <div class="campo">
+                    <label for="endereco">Endereço</label>
+                    <input id="endereco" name="endereco" autocomplete="street-address" placeholder="Rua, número e complemento" required>
+                </div>
+                <div class="campo">
+                    <label for="complemento">Complemento (opcional)</label>
+                    <input id="complemento" name="complemento" placeholder="Apartamento, bloco, etc.">
+                </div>
+                <div class="linha-campos">
+                    <div class="campo">
+                        <label for="cidade">Cidade</label>
+                        <input id="cidade" name="cidade" autocomplete="address-level2" required>
+                    </div>
+                    <div class="campo">
+                        <label for="estado">Estado</label>
+                        <select id="estado" name="estado" autocomplete="address-level1" required>
+                            <option value="">Selecione</option>
+                            <option>AC</option><option>AL</option><option>AP</option><option>AM</option>
+                            <option>BA</option><option>CE</option><option>DF</option><option>ES</option>
+                            <option>GO</option><option>MA</option><option>MT</option><option>MS</option>
+                            <option>MG</option><option>PA</option><option>PB</option><option>PR</option>
+                            <option>PE</option><option>PI</option><option>RJ</option><option>RN</option>
+                            <option>RS</option><option>RO</option><option>RR</option><option>SC</option>
+                            <option>SP</option><option>SE</option><option>TO</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <section class="painel pagamento">
+                <h2>Forma de pagamento</h2>
+                <div class="opcoes-pagamento" role="group" aria-label="Forma de pagamento">
+                    <label class="opcao selecionada"><input type="radio" name="metodo" value="cartao" checked><span aria-hidden="true">▣</span>Cartão</label>
+                    <label class="opcao"><input type="radio" name="metodo" value="carteira"><span aria-hidden="true">▤</span>Carteira</label>
+                    <label class="opcao"><input type="radio" name="metodo" value="dinheiro"><span aria-hidden="true">＄</span>Dinheiro</label>
+                </div>
+                <div id="dados-cartao">
+                    <div class="campo">
+                        <label for="titular">Nome no cartão</label>
+                        <input id="titular" name="titular" autocomplete="cc-name" placeholder="Nome como aparece no cartão" required>
+                    </div>
+                    <div class="campo">
+                        <label for="numero-cartao">Número do cartão</label>
+                        <input id="numero-cartao" name="numero-cartao" inputmode="numeric" autocomplete="cc-number" placeholder="0000 0000 0000 0000" maxlength="23" required>
+                    </div>
+                    <div class="linha-campos validade">
+                        <div class="campo">
+                            <label for="mes">Validade</label>
+                            <select id="mes" name="mes" autocomplete="cc-exp-month" required>
+                                <option value="">Mês</option>
+                                <option>01</option><option>02</option><option>03</option><option>04</option>
+                                <option>05</option><option>06</option><option>07</option><option>08</option>
+                                <option>09</option><option>10</option><option>11</option><option>12</option>
+                            </select>
+                        </div>
+                        <div class="campo">
+                            <label class="visually-hidden" for="ano">Ano de validade</label>
+                            <select id="ano" name="ano" autocomplete="cc-exp-year" required>
+                                <option value="">Ano</option>
+                                <option>2026</option><option>2027</option><option>2028</option><option>2029</option>
+                                <option>2030</option><option>2031</option><option>2032</option><option>2033</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <p id="aviso-metodo" class="aviso" hidden>Esta opção será confirmada com a loja no próximo passo.</p>
+                <button class="botao-finalizar" type="submit">Finalizar pedido</button>
+                <p class="nota-seguranca">Demonstração de interface: nenhum dado de pagamento é enviado ou armazenado.</p>
+                <p id="mensagem-pedido" class="mensagem" role="status" hidden></p>
+            </section>
+        </form>
+
+        <aside class="painel resumo">
+            <h2>Resumo do pedido</h2>
+            <div class="produto-resumo">
+                <img src="../img/logo.png" alt="Logo da loja">
+                <div><strong>Seu pedido</strong><p>Itens selecionados no carrinho</p></div>
+            </div>
+            <div class="linha-resumo"><span>Subtotal</span><strong id="subtotal">—</strong></div>
+            <div class="linha-resumo"><span>Frete</span><strong id="frete">—</strong></div>
+            <div class="linha-resumo total"><span>Total</span><strong id="total">—</strong></div>
+            <p class="resumo-observacao">O valor final será confirmado conforme os itens do carrinho.</p>
+        </aside>
+    </main>
 
     <script src="../script/script.js"></script>
 </body>
-</htmln
+</html>
