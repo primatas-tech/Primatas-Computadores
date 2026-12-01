@@ -29,16 +29,6 @@ function mudarQuant(id, variacao) {
     carregarCarrinho();
 }
 
-/* function criarImagem(imagem, nf, cf) {
-    const url = location.pathname;
-    if (url == "/index.html") {
-        imagem = new Imagem(nf, cf)
-    }
-    else {
-        imagem = new Imagem(nf, "../" + cf);
-    }
-} */
-
 class Imagem {
     constructor(nome, caminho) {
         this.nome = nome;
@@ -240,6 +230,24 @@ class Produto {
     }
 };
 
+function notificar(id_produto) {
+    const conteiner = document.body;
+    if (!conteiner) {
+        return;
+    }
+    const toast = document.createElement("div");
+    toast.className = "esconder";
+
+    const mensagem = document.createElement("p");
+    const produto_nome = catalogo.get(id_produto);
+    mensagem.textContent = `${produto_nome.nome} foi adicionado ao carrinho`
+
+    toast.appendChild(mensagem);
+    conteiner.appendChild(toast);
+    void toast.offsetWidth;
+    toast.classList.add("mostrar");
+}
+
 function registrarNoCarrinho() {
     // Recebe o id do produto para colocá-lo no carrinho
     const produto = receberParametro("id");
@@ -252,9 +260,13 @@ function registrarNoCarrinho() {
         const quant = Number(seletor.value);
         const obj = JSON.parse(localStorage.getItem("carrinho-produto")) ?? {};
         obj[produto] = (obj[produto] ?? 0) + quant;
+        notificar(produto);
         const guardar = JSON.stringify(obj);
         localStorage.setItem("carrinho-produto", guardar);
-    }) // Recebe o id do produto com um número que informa quantas unidades vão ao carrinho. Se o cliente quiser 2 unidades, e depois mais 3, as unidades se somarão em 5. Essa função vai fazer essa verificação, procurando saber se na página carrinho já existe o id de determinado produto. Caso tenha, apenas a quantidade aumenta, se não, o produto é registrado com pelo menos 1 unidade. O processo para isso é feito com localStorage e JSON stringify
+    })
+
+    
+    // Recebe o id do produto com um número que informa quantas unidades vão ao carrinho. Se o cliente quiser 2 unidades, e depois mais 3, as unidades se somarão em 5. Essa função vai fazer essa verificação, procurando saber se na página carrinho já existe o id de determinado produto. Caso tenha, apenas a quantidade aumenta, se não, o produto é registrado com pelo menos 1 unidade. O processo para isso é feito com localStorage e JSON stringify
 }
 
 function carregarCarrinho() {
@@ -405,6 +417,10 @@ async function main() { // Código inteiro do JS, que agora é assíncrono por c
 
         rodape.append(card, direitos);
         footer.appendChild(rodape);
+
+        const toastConteiner = document.createElement("div");
+        toastConteiner.id = "toast-conteiner";
+        document.body.appe
     }
 
 
