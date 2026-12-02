@@ -1,6 +1,15 @@
-/* Header compartilhado - usado em Produto, Carrinho, Catalogo, FinalizarCompra */
+/* Header compartilhado - usado em Produto, Carrinho, Catalogo, FinalizarCompra, QuemSomos */
 :root {
-    --fundo-escuro: rgb(20, 22, 22);   /* tom mais escuro: cabeçalho e abas */
+    --fundo-escuro: rgb(20, 22, 22);     /* tom mais escuro: cabeçalho e abas */
+    --fundo-profundo: rgb(20, 22, 22);   /* rodapé */
+    --fundo-card: rgb(42, 46, 47);       /* cards/toast */
+    --borda: rgb(70, 74, 75);
+    --borda-suave: rgba(255, 255, 255, 0.08);
+    --laranja: rgb(242, 107, 33);
+    --texto: #ffffff;
+    --texto-suave: #c5c5c5;
+    --texto-terciario: #999999;
+    --raio: 10px;
 }
 
 .header {
@@ -144,5 +153,92 @@
 
     .marca H1 {
         font-size: 20px;
+    }
+}
+
+
+/* =========================================================
+   RODAPÉ (Footer) - Injetado via JS em todas as páginas
+   ========================================================= */
+
+footer {
+    width: 100%;
+    margin-top: 10px;
+    padding: 42px clamp(25px, 5vw, 70px) 20px;
+    background-color: var(--fundo-profundo);
+    color: var(--texto);
+    border-top: 2px solid var(--laranja);
+}
+
+
+/* Conteúdo do rodapé */
+
+.informacoes-loja {
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto 30px;
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+
+/* Blocos internos */
+
+.informacoes-loja > div {
+    min-width: 220px;
+}
+
+
+/* Títulos */
+
+.informacoes-loja h3 {
+    margin-bottom: 10px;
+    color: var(--laranja);
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+
+/* Informações */
+
+.informacoes-loja p {
+    color: var(--texto-suave);
+    font-size: 0.9rem;
+    line-height: 1.7;
+}
+
+
+/* Direitos */
+
+.direitos {
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+    padding-top: 20px;
+    border-top: 1px solid var(--borda-suave);
+    color: var(--texto-terciario);
+    font-size: 0.78rem;
+    line-height: 1.6;
+    text-align: center;
+}
+
+
+/* Responsividade do rodapé */
+
+@media (max-width: 768px) {
+    footer {
+        padding: 32px 20px 16px;
+    }
+
+    .informacoes-loja {
+        flex-direction: column;
+        gap: 22px;
+        margin-bottom: 24px;
+    }
+
+    .informacoes-loja > div {
+        min-width: 0;
     }
 }
