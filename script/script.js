@@ -46,7 +46,7 @@ class Imagem {
     }
 
     exibir(containerId) {
-        const container = document.getElementById(containerId);
+        const container = document.querySelector(containerId);
         const img = this.criarElemento();
         container.appendChild(img);
     } // Exibe a imagem
@@ -78,7 +78,7 @@ class Produto {
         }  // Verifica em qual página está para ir a pasta de imagens de forma certa
 
         const foto = imagem;
-        foto.exibir("imagem");
+        foto.exibir("#imagem");
         p1.textContent = this.nome;
         p2.textContent = this.desc;
         const valor = formatarValor(this.preco);
@@ -317,7 +317,7 @@ async function carregarProdutos() { // Carrega todos os objetos a partir do .jso
     const conteiner = document.querySelector("#imagem"); // Verifica se está na página produto ou na página carrinho
     const carrinho = document.querySelector(".itens-carrinho");
     const catalogo = document.querySelector(".catalogo");
-    const f_compra = document.querySelector(".pagamento-pai");
+    const f_compra = document.querySelector(".chekout");
     let resposta = 0;
     if (conteiner || carrinho || catalogo) {
         resposta = await fetch("../script/produtos.json"); 
@@ -352,7 +352,7 @@ function carregarCatalogo(categoria) {
 async function main() { // Código inteiro do JS, que agora é assíncrono por causa do json
     const itens = await carregarProdutos();
 
-    const f_compra = document.querySelector(".pagamento-pai");
+    const f_compra = document.querySelector(".checkout");
     if (!f_compra) {
         for (const p of itens) {
             catalogo.set(p.id, new Produto(p.nome, p.preco, p.desc, p.nomeFoto, p.caminhoFoto, p.id, p.categoria))
@@ -448,11 +448,21 @@ async function main() { // Código inteiro do JS, que agora é assíncrono por c
         const marca = document.createElement("div");
         marca.className = "marca";
 
+        const marcaTexto = document.createElement("div");
+        marcaTexto.className = "marca-texto";
+
         const marca_nome = document.createElement("h1");
         const texto = document.createElement("p");
         marca_nome.textContent = "Primatas Computadores";
         texto.textContent = "Seu setup começa aqui";
-        marca.append(marca_nome, texto);
+
+        const imagem = new Imagem("logo", "../img/logo.png");
+        const foto = document.createElement("div");
+        foto.className = "imagem";
+        foto.appendChild(imagem.criarElemento());
+
+        marcaTexto.append(marca_nome, texto);
+        marca.append(foto, marcaTexto);
         
         const acoes = document.createElement("div");
         acoes.className = "acoes";

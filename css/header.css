@@ -19,6 +19,19 @@
     align-items: center;
 }
 
+.marca {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.marca .imagem img {
+    width: 100%;
+    max-width: 140px;
+    height: 100px;
+    object-fit: contain;
+}
+
 .marca H1 {
     font-size: 40px;
     margin-bottom: 8px;
@@ -86,6 +99,13 @@
     .marca {
         grid-area: marca;
         padding: 16px var(--px) 8px;
+        gap: 12px;
+    }
+
+    .marca .imagem img {
+        width: 60px;
+        max-width: 60px;
+        height: 60px;
     }
 
     .marca H1 {
@@ -112,5 +132,17 @@
         grid-area: carrinho;
         padding: 4px var(--px) 16px 0;
         font-size: 16px;
+    }
+}
+
+@media (max-width: 380px) {
+    .marca .imagem img {
+        width: 48px;
+        max-width: 48px;
+        height: 48px;
+    }
+
+    .marca H1 {
+        font-size: 20px;
     }
 }
