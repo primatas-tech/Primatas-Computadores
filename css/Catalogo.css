@@ -1,0 +1,188 @@
+:root{
+    --fundo: rgb(31, 34, 34);
+    --fundo-card: rgb(42, 46, 47);
+    --borda: rgb(70, 74, 75);
+    --laranja: rgb(242, 107, 33);
+    --texto-suave: #b0b0b0;
+}
+
+/* base de tudo: 1rem passa a valer isso. Cresce com a tela, com piso e teto */
+html{
+    font-size: clamp(0.875rem, 0.75rem + 0.35vw, 1.125rem);
+}
+
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body{
+    background-color: var(--fundo);
+    color: white;
+}
+
+/* rodape */
+footer {
+    background-color: rgb(31, 34, 34);
+    color: #ffffff;
+    padding: 40px 50px 20px;
+    border-top: 3px solid rgb(242, 107, 33);
+}
+.informacoes-loja {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+.informacoes-loja h3 {
+    color: rgb(242, 107, 33);
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+.informacoes-loja p {
+    color: #c5c5c5;
+    font-size: 20px;
+    line-height: 1.8;
+}
+.direitos {
+    border-top: 1px solid #454545;
+    padding-top: 20px;
+    text-align: center;
+    color: #9999;
+    font-size: 13px;
+}
+
+/* responsividade footer */
+@media (max-width: 768px) {
+    footer {
+        padding: 30px 20px 15px;
+    }
+    .informacoes-loja {
+        flex-direction: column;
+        gap: 20px;
+    }
+    .informacoes-loja p {
+        font-size: 23px;
+    }
+    .direitos {
+        line-height: 1.6;
+    }
+}
+
+/*cards de produtos*/
+
+.catalogo-produtos{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    justify-content: center;
+    align-items: stretch;
+}
+.produto{
+    width: 250px;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    color: white;
+    background-color: rgb( 42,45,45);
+    border: 1px solid #444;
+}
+.preco{
+    font-size:20px ;
+    font-weight: bold;
+    color: #e87500;
+    margin: 15px;
+
+}
+.produto a {
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    height: 30px;
+    width: 100%;
+    background-color: rgb(242,107,33);
+    color: white;
+    text-decoration: none;
+    font: 13.333px Arial, sans-serif;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+.produto a:hover{
+    background-color: #cc7000;
+}
+
+.produto img{
+    width: 100%;
+    height: 180px;
+    object-fit: contain;
+}
+
+/* etiqueta de categoria (aparece só na aba "Todas") */
+.categoria_etiqueta{
+    display: flex;
+    justify-content: center;
+    margin: 14px 0 8px;
+}
+.categoria_etiqueta p{
+    background-color: var(--laranja);
+    color: white;
+    padding: 4px 14px;
+    border-radius: 999px;
+    font: 700 12px Arial, sans-serif;
+    letter-spacing: 0.04em;
+    text-transform: capitalize;
+    line-height: 1.4;
+}
+
+/* abas de categoria */
+.catalogo-abas{
+    display: flex;
+    width: 100%;
+    margin-bottom: 30px;
+    background-color: var(--fundo-escuro);
+    overflow-x: auto;                 /* celular: rola para o lado */
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;            /* esconde a barra de rolagem */
+}
+.catalogo-abas::-webkit-scrollbar{
+    display: none;
+}
+.aba{
+    flex: 1 0 auto;                   /* ocupa a linha toda, sem encolher abaixo do texto */
+    scroll-snap-align: start;
+    white-space: nowrap;
+    padding: 16px 28px;
+    border: none;
+    border-top: 3px solid var(--laranja);      /* linha de cima */
+    border-bottom: 3px solid var(--laranja);   /* sublinhado */
+    background-color: transparent;
+    color: white;
+    font: 400 16px Arial, sans-serif;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+.aba + .aba{
+    border-left: 2px solid var(--laranja);     /* listra separando os itens */
+}
+.aba:hover,
+.aba.ativa{
+    background-color: var(--fundo-card);
+}
+.aba:focus-visible{
+    outline: 2px solid white;
+    outline-offset: -5px;
+}
+
+@media (max-width: 768px){
+    .aba{
+        padding: 14px 22px;
+        font-size: 15px;
+    }
+}

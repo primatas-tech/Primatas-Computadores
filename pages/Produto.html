@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="../css/Produto.css">
+    <link rel="stylesheet" href="../css/header.css">
+    <link rel="icon" href="/favicon.ico">
+</head>
+<body>
+    
+    <header class="header">
+        <!-- inserção por JS -->
+    </header>
+
+    <div class="produto">
+        <div class="espacoImg">
+            <div id="imagem">
+
+            </div>
+        </div>
+
+        <div class="informacoes">
+
+            <div class="DivNome">
+                <p id="nome"> </p>
+            </div>
+
+            <div class="DivPreco">
+                <p id="preco"> </p>
+            </div>
+
+            <div class="DivDescricao">
+                <p id="textoDesc"></p>
+
+                <!-- Seletor de quantidade (mantido do arquivo atual) -->
+                <label for="quantidade">Quantidade</label>
+                <select name="quantidade" id="seletor">
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                </select>
+
+                <div class="acoes-produto">
+                    <!-- Botão com ID correto para o JS funcionar -->
+                    <button type="button" id="btnCarrinho">Adicionar ao Carrinho</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="../script/script.js"></script>
+</body>
+</html>

@@ -11,6 +11,10 @@ body{
 }
 /*cabecalho dos caba*/
 
+header{
+    background-color: rgb(20, 22, 22);
+}
+
 .marca{
     display: flex;
     align-items: center;
@@ -29,12 +33,13 @@ body{
     object-fit: contain;
 }
 .menu{
-    background-color: rgb( 31,34,34);
+    background-color: transparent;
     color: white;
     padding: 50px;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    padding-left: 0;
 }
 .marca H1{
     font-size: 40px;
@@ -50,7 +55,7 @@ body{
     display: flex;
     justify-content: space-between;
     gap: 24px;
-    font-size: 20px ;
+    font-size: 28px;
 }
 
 .acoes A {
@@ -65,7 +70,7 @@ body{
     gap: 30px;
     padding: 15px;
     align-items: center;
-    background-color: rgb( 31,34,34);
+    background-color: transparent;
     margin-left: 30px;
 
 }
@@ -374,55 +379,86 @@ footer{
         gap: 30px;
     }
     .texto-destaque h2{
-        font-size: 40px;
+        font-size: 30px;
+        margin-bottom: 14px;
+    }
+    .texto-destaque p{
+        font-size: 16px;
+        line-height: 1.6;
+    }
+    .titulo-secao h2{
+        font-size: 24px;
+    }
+    .titulo-secao p{
+        font-size: 16px;
+    }
+    .Subtitulo-secao{
+        font-size: 13px;
+        letter-spacing: 2px;
     }
     .imagem-destaque img{
         max-width: 100%;
     }
-    .menu {
-        padding: 25px 15px;
-        flex-direction: row;
-        justify-content: space-between;
-        gap: 12px;
+    /* cabeçalho no celular: .menu vira "transparente" (display: contents)
+       para o título ocupar a 1ª linha e os links + carrinho dividirem a 2ª */
+    header {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        grid-template-areas:
+            "marca marca"
+            "links carrinho";
+        align-items: center;
     }
-     .marca{
-        gap: 5px;
+
+    .menu {
+        display: contents;
+    }
+
+    .marca {
+        grid-area: marca;
+        gap: 12px;
         min-width: 0;
-     }
+        padding: 20px 16px 10px;
+    }
+
     .logo-loja {
         width: 60px;
+        max-width: 60px;
         height: 60px;
     }
 
     .marca h1 {
-        font-size: 30px;
+        font-size: 24px;
+        margin-bottom: 4px;
     }
 
     .marca p {
-        font-size: 28px;
-    }
-
-    .acoes {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 14px;
-        font-size: 20px;
-        flex-direction: column;
-        align-items: flex-end;
+        font-size: 15px;
     }
 
     .categorias {
+        grid-area: links;
         margin-left: 0;
-        justify-content: space-around;
-        flex-wrap: wrap;
-        gap: 0x;
-        padding: 15px 10px;
+        justify-content: flex-start;
+        gap: 18px;
+        padding: 0 16px;
     }
 
-    .categorias a {
-        font-size: 27px;
-       padding: 8px 5px;
+    .categorias a,
+    .acoes a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 48px;
+        font-size: 18px;
     }
+
+    .acoes {
+        grid-area: carrinho;
+        padding: 0 16px 0 0;
+        font-size: 16px;
+        font-weight: bold;
+    }
+
     .produtos,
     .ofertas,
     .vantagens {
@@ -457,4 +493,20 @@ footer{
 .direitos {
     line-height: 1.6;
 }
+}
+
+@media(max-width :380px){
+    .logo-loja {
+        width: 48px;
+        max-width: 48px;
+        height: 48px;
+    }
+
+    .marca h1 {
+        font-size: 20px;
+    }
+
+    .categorias {
+        gap: 14px;
+    }
 }

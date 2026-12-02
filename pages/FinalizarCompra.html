@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finalizar pagamento</title>
+    <link rel="stylesheet" href="../css/FinalziarCompra.css">
+    <link rel="stylesheet" href="../css/header.css">
+    <link rel="icon" href="/favicon.ico">
+</head>
+<body>
+    <header class="header"><!-- inserção por JS --></header>
+
+    <main class="pagamento-pai">
+        <form class="pagamento-form" id="form-pagamento">
+            <section class="painel endereco">
+                <h1>Endereço de entrega</h1>
+                <div class="campo">
+                    <label for="nome">Nome completo</label>
+                    <input id="nome" name="nome" autocomplete="name" placeholder="Nome e sobrenome" required>
+                </div>
+                <div class="campo">
+                    <label for="endereco">Endereço</label>
+                    <input id="endereco" name="endereco" autocomplete="street-address" placeholder="Rua, número e complemento" required>
+                </div>
+                <div class="campo">
+                    <label for="complemento">Complemento (opcional)</label>
+                    <input id="complemento" name="complemento" placeholder="Apartamento, bloco, etc.">
+                </div>
+                <div class="linha-campos">
+                    <div class="campo">
+                        <label for="cidade">Cidade</label>
+                        <input id="cidade" name="cidade" autocomplete="address-level2" required>
+                    </div>
+                    <div class="campo">
+                        <label for="estado">Estado</label>
+                        <select id="estado" name="estado" autocomplete="address-level1" required>
+                            <option value="">Selecione</option>
+                            <option>AC</option><option>AL</option><option>AP</option><option>AM</option>
+                            <option>BA</option><option>CE</option><option>DF</option><option>ES</option>
+                            <option>GO</option><option>MA</option><option>MT</option><option>MS</option>
+                            <option>MG</option><option>PA</option><option>PB</option><option>PR</option>
+                            <option>PE</option><option>PI</option><option>RJ</option><option>RN</option>
+                            <option>RS</option><option>RO</option><option>RR</option><option>SC</option>
+                            <option>SP</option><option>SE</option><option>TO</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+                <p class="nota-seguranca">Demonstração de interface: nenhum dado de pagamento é enviado ou armazenado.</p>
+                <p id="mensagem-pedido" class="mensagem" role="status" hidden></p>
+            </section>
+        </form>
+    </main>
+
+    <script src="../script/script.js"></script>
+</body>
+</html>

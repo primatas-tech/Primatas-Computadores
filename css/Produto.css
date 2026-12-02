@@ -1,0 +1,933 @@
+
+/* =========================================================
+   PRIMATAS COMPUTADORES
+   PÁGINA DE PRODUTO
+   ========================================================= */
+
+
+/* =========================================================
+   1. VARIÁVEIS
+   ========================================================= */
+
+:root {
+    --fundo: rgb(31, 34, 34);
+    --fundo-profundo: rgb(20, 22, 22);
+
+    --fundo-card: rgb(42, 46, 47);
+    --fundo-card-2: rgb(47, 51, 52);
+    --fundo-card-hover: rgb(53, 57, 58);
+
+    --borda: rgb(70, 74, 75);
+    --borda-suave: rgba(255, 255, 255, 0.08);
+
+    --laranja: rgb(242, 107, 33);
+    --laranja-hover: rgb(220, 88, 20);
+
+    --texto: #ffffff;
+    --texto-suave: #c5c5c5;
+    --texto-terciario: #999999;
+
+    --raio: 10px;
+    --raio-grande: 16px;
+
+    --sombra:
+        0 12px 35px rgba(0, 0, 0, 0.28);
+
+    --sombra-hover:
+        0 18px 45px rgba(0, 0, 0, 0.38);
+
+    --transicao: 0.25s ease;
+}
+
+
+/* =========================================================
+   2. RESET DA PÁGINA
+   ========================================================= */
+
+html {
+    font-size: clamp(
+        0.875rem,
+        0.75rem + 0.35vw,
+        1.125rem
+    );
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--fundo);
+    color: var(--texto);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+p {
+    color: var(--texto);
+}
+
+img {
+    max-width: 100%;
+}
+
+
+/* =========================================================
+   3. ÁREA PRINCIPAL DO PRODUTO
+
+   IMPORTANTE:
+   O HEADER NÃO É ALTERADO AQUI.
+   O .produto começa somente depois dele.
+   ========================================================= */
+
+.produto {
+    width: 100%;
+    max-width: 1500px;
+
+    min-height: 80vh;
+
+    margin: 0 auto;
+
+    padding:
+        clamp(40px, 5vw, 70px)
+        clamp(25px, 5vw, 70px);
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.05fr)
+        minmax(360px, 0.95fr);
+
+    gap: clamp(35px, 5vw, 75px);
+
+    align-items: center;
+}
+
+
+/* =========================================================
+   4. ÁREA DA IMAGEM DO PRODUTO
+   ========================================================= */
+
+.espacoImg {
+    position: relative;
+
+    width: 100%;
+    min-width: 0;
+
+    min-height: 500px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: clamp(25px, 4vw, 55px);
+
+    background:
+        linear-gradient(
+            145deg,
+            var(--fundo-card),
+            rgb(37, 40, 41)
+        );
+
+    border: 1px solid var(--borda-suave);
+
+    border-radius: var(--raio-grande);
+
+    box-shadow: var(--sombra);
+
+    overflow: hidden;
+
+    transition:
+        border-color var(--transicao),
+        box-shadow var(--transicao);
+}
+
+
+/* Detalhe visual discreto */
+
+.espacoImg::after {
+    content: "";
+
+    position: absolute;
+
+    width: 260px;
+    height: 260px;
+
+    right: -130px;
+    top: -130px;
+
+    border-radius: 50%;
+
+    background-color: rgba(242, 107, 33, 0.055);
+
+    pointer-events: none;
+}
+
+
+/* Hover somente na área do produto */
+
+.espacoImg:hover {
+    border-color: rgba(242, 107, 33, 0.22);
+
+    box-shadow: var(--sombra-hover);
+}
+
+
+/* =========================================================
+   5. CONTAINER DA IMAGEM
+   ========================================================= */
+
+#imagem {
+    position: relative;
+    z-index: 1;
+
+    width: 100%;
+    height: 100%;
+
+    min-height: 400px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+/* Imagem gerada pelo JavaScript */
+
+#imagem img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    max-width: 600px;
+    max-height: 540px;
+
+    object-fit: contain;
+
+    transition:
+        transform 0.35s ease;
+}
+
+
+/* Zoom muito discreto */
+
+.espacoImg:hover #imagem img {
+    transform: scale(1.025);
+}
+
+
+/* =========================================================
+   6. ÁREA DE INFORMAÇÕES
+   ========================================================= */
+
+.informacoes {
+    width: 100%;
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    background-color: var(--fundo-card);
+
+    border: 1px solid var(--borda-suave);
+
+    border-radius: var(--raio-grande);
+
+    overflow: hidden;
+
+    box-shadow: var(--sombra);
+
+    transition:
+        border-color var(--transicao),
+        box-shadow var(--transicao);
+}
+
+.informacoes:hover {
+    border-color: rgba(242, 107, 33, 0.16);
+
+    box-shadow: var(--sombra-hover);
+}
+
+
+/* =========================================================
+   7. NOME DO PRODUTO
+   ========================================================= */
+
+.DivNome {
+    width: 100%;
+
+    padding:
+        clamp(25px, 3vw, 38px)
+        clamp(25px, 3vw, 40px)
+        20px;
+
+    background-color: var(--fundo-card);
+}
+
+.DivNome p {
+    color: var(--texto);
+
+    font-size: clamp(
+        1.65rem,
+        2.7vw,
+        2.6rem
+    );
+
+    font-weight: 700;
+
+    line-height: 1.15;
+
+    letter-spacing: -0.025em;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================================
+   8. PREÇO
+   ========================================================= */
+
+.DivPreco {
+    width: 100%;
+
+    padding:
+        0
+        clamp(25px, 3vw, 40px)
+        28px;
+
+    background-color: var(--fundo-card);
+}
+
+
+/* Preço principal */
+
+#preco {
+    display: inline-block;
+
+    color: var(--laranja);
+
+    font-size: clamp(
+        2rem,
+        3.2vw,
+        3rem
+    );
+
+    font-weight: 800;
+
+    line-height: 1;
+
+    letter-spacing: -0.03em;
+}
+
+
+/* =========================================================
+   9. DESCRIÇÃO
+   ========================================================= */
+
+.DivDescricao {
+    width: 100%;
+
+    padding:
+        28px
+        clamp(25px, 3vw, 40px)
+        38px;
+
+    background-color: var(--fundo-card);
+
+    border-top: 1px solid var(--borda-suave);
+}
+
+
+/* Descrição do produto */
+
+#textoDesc {
+    margin-bottom: 30px;
+
+    color: var(--texto-suave);
+
+    font-size: clamp(
+        0.95rem,
+        1.1vw,
+        1.05rem
+    );
+
+    line-height: 1.7;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================================
+   10. QUANTIDADE
+   ========================================================= */
+
+.DivDescricao label {
+    display: block;
+
+    margin-bottom: 9px;
+
+    color: var(--texto);
+
+    font-size: 0.9rem;
+
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   11. SELETOR DE QUANTIDADE
+   ========================================================= */
+
+#seletor {
+    width: 120px;
+
+    min-height: 46px;
+
+    padding: 0 12px;
+
+    color: var(--texto);
+
+    background-color: var(--fundo-profundo);
+
+    border: 1px solid var(--borda);
+
+    border-radius: var(--raio);
+
+    outline: none;
+
+    cursor: pointer;
+
+    transition:
+        border-color var(--transicao),
+        box-shadow var(--transicao),
+        background-color var(--transicao);
+}
+
+#seletor:hover {
+    background-color: rgb(25, 27, 27);
+
+    border-color: var(--laranja);
+}
+
+#seletor:focus {
+    border-color: var(--laranja);
+
+    box-shadow:
+        0 0 0 3px rgba(242, 107, 33, 0.15);
+}
+
+
+/* =========================================================
+   12. BOTÃO DE COMPRA
+   ========================================================= */
+
+.acoes-produto {
+    width: 100%;
+
+    margin-top: 20px;
+
+    display: flex;
+}
+
+
+/* Botão */
+
+.acoes-produto button {
+    width: 100%;
+
+    min-height: 56px;
+
+    padding: 15px 25px;
+
+    background-color: var(--laranja);
+
+    color: var(--texto);
+
+    border: 1px solid var(--laranja);
+
+    border-radius: var(--raio);
+
+    font-size: 1rem;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 8px 20px rgba(242, 107, 33, 0.18);
+
+    transition:
+        background-color var(--transicao),
+        transform var(--transicao),
+        box-shadow var(--transicao);
+}
+
+
+/* Hover */
+
+.acoes-produto button:hover {
+    background-color: var(--laranja-hover);
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 12px 28px rgba(242, 107, 33, 0.26);
+}
+
+
+/* Clique */
+
+.acoes-produto button:active {
+    transform: translateY(0);
+
+    box-shadow:
+        0 5px 12px rgba(242, 107, 33, 0.16);
+}
+
+
+/* Teclado */
+
+.acoes-produto button:focus-visible {
+    outline: 3px solid rgba(242, 107, 33, 0.25);
+
+    outline-offset: 3px;
+}
+
+
+/* =========================================================
+   13. TOAST
+   ========================================================= */
+
+.esconder {
+    position: fixed;
+
+    right: 24px;
+    bottom: 24px;
+
+    z-index: 1000;
+
+    width: min(
+        360px,
+        calc(100vw - 32px)
+    );
+
+    padding: 16px 20px;
+
+    background-color: var(--fundo-card);
+
+    border: 1px solid var(--borda);
+
+    border-left: 5px solid var(--laranja);
+
+    border-radius: var(--raio);
+
+    box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.45);
+
+    opacity: 0;
+
+    transform: translateY(20px);
+
+    pointer-events: none;
+}
+
+.esconder p {
+    color: var(--texto);
+
+    font-size: 1rem;
+
+    line-height: 1.4;
+}
+
+.esconder.mostrar {
+    animation:
+        toast-ciclo 3.5s ease forwards;
+}
+
+
+@keyframes toast-ciclo {
+
+    0% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    10% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    85% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+}
+
+
+/* =========================================================
+   14. RODAPÉ
+   ========================================================= */
+
+footer {
+    width: 100%;
+
+    margin-top: 10px;
+
+    padding:
+        42px
+        clamp(25px, 5vw, 70px)
+        20px;
+
+    background-color: var(--fundo-profundo);
+
+    color: var(--texto);
+
+    border-top:
+        2px solid var(--laranja);
+}
+
+
+/* Conteúdo do rodapé */
+
+.informacoes-loja {
+    width: 100%;
+    max-width: 1500px;
+
+    margin: 0 auto 30px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 40px;
+
+    flex-wrap: wrap;
+}
+
+
+/* Blocos internos */
+
+.informacoes-loja > div {
+    min-width: 220px;
+}
+
+
+/* Títulos */
+
+.informacoes-loja h3 {
+    margin-bottom: 10px;
+
+    color: var(--laranja);
+
+    font-size: 1rem;
+
+    font-weight: 700;
+}
+
+
+/* Informações */
+
+.informacoes-loja p {
+    color: var(--texto-suave);
+
+    font-size: 0.9rem;
+
+    line-height: 1.7;
+}
+
+
+/* Direitos */
+
+.direitos {
+    width: 100%;
+
+    max-width: 1500px;
+
+    margin: 0 auto;
+
+    padding-top: 20px;
+
+    border-top:
+        1px solid var(--borda-suave);
+
+    color: var(--texto-terciario);
+
+    font-size: 0.78rem;
+
+    line-height: 1.6;
+
+    text-align: center;
+}
+
+
+/* =========================================================
+   15. NOTEBOOKS / TELAS MÉDIAS
+   ========================================================= */
+
+@media (max-width: 1100px) {
+
+    .produto {
+        grid-template-columns:
+            minmax(0, 1fr)
+            minmax(320px, 0.9fr);
+
+        gap: 35px;
+
+        padding-top: 45px;
+        padding-bottom: 45px;
+    }
+
+    .espacoImg {
+        min-height: 430px;
+    }
+
+    #imagem {
+        min-height: 350px;
+    }
+
+    #imagem img {
+        max-height: 450px;
+    }
+}
+
+
+/* =========================================================
+   16. TABLETS
+   ========================================================= */
+
+@media (max-width: 850px) {
+
+    .produto {
+        max-width: 720px;
+
+        grid-template-columns: 1fr;
+
+        gap: 28px;
+
+        align-items: stretch;
+    }
+
+    .espacoImg {
+        min-height: 420px;
+    }
+
+    #imagem {
+        min-height: 350px;
+    }
+
+    #imagem img {
+        max-height: 430px;
+    }
+}
+
+
+/* =========================================================
+   17. CELULARES
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+    .produto {
+        width: 100%;
+
+        padding:
+            30px
+            20px
+            40px;
+
+        gap: 22px;
+    }
+
+    .espacoImg {
+        min-height: 320px;
+
+        padding: 20px;
+
+        border-radius: 12px;
+    }
+
+    #imagem {
+        min-height: 280px;
+    }
+
+    #imagem img {
+        max-height: 330px;
+    }
+
+    .informacoes {
+        border-radius: 12px;
+    }
+
+    .DivNome {
+        padding:
+            24px
+            20px
+            17px;
+    }
+
+    .DivNome p {
+        font-size: 1.6rem;
+    }
+
+    .DivPreco {
+        padding:
+            0
+            20px
+            23px;
+    }
+
+    #preco {
+        font-size: 2.1rem;
+    }
+
+    .DivDescricao {
+        padding:
+            23px
+            20px
+            30px;
+    }
+
+    #textoDesc {
+        margin-bottom: 25px;
+
+        font-size: 0.95rem;
+    }
+
+    #seletor {
+        width: 100%;
+        max-width: 150px;
+
+        min-height: 48px;
+    }
+
+    .acoes-produto {
+        margin-top: 18px;
+    }
+
+    .acoes-produto button {
+        min-height: 54px;
+
+        padding: 14px 18px;
+    }
+
+
+    /* Toast */
+
+    .esconder {
+        left: 16px;
+        right: 16px;
+
+        bottom: 16px;
+
+        width: auto;
+
+        max-width: none;
+    }
+
+
+    /* Footer */
+
+    footer {
+        padding:
+            32px
+            20px
+            16px;
+    }
+
+    .informacoes-loja {
+        flex-direction: column;
+
+        gap: 22px;
+
+        margin-bottom: 24px;
+    }
+
+    .informacoes-loja > div {
+        min-width: 0;
+    }
+}
+
+
+/* =========================================================
+   18. CELULARES PEQUENOS
+   ========================================================= */
+
+@media (max-width: 380px) {
+
+    .produto {
+        padding:
+            24px
+            12px
+            32px;
+    }
+
+    .espacoImg {
+        min-height: 270px;
+
+        padding: 15px;
+    }
+
+    #imagem {
+        min-height: 235px;
+    }
+
+    #imagem img {
+        max-height: 275px;
+    }
+
+    .DivNome {
+        padding-left: 17px;
+        padding-right: 17px;
+    }
+
+    .DivNome p {
+        font-size: 1.4rem;
+    }
+
+    .DivPreco {
+        padding-left: 17px;
+        padding-right: 17px;
+    }
+
+    #preco {
+        font-size: 1.85rem;
+    }
+
+    .DivDescricao {
+        padding-left: 17px;
+        padding-right: 17px;
+    }
+
+    .acoes-produto button {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+}
+
+
+/* =========================================================
+   19. ACESSIBILIDADE
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+
+/* =========================================================
+   FIM DO PRODUTO.CSS
+   ========================================================= */
