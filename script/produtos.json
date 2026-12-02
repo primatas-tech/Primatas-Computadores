@@ -3,7 +3,7 @@
         "id": "gabinete",
         "nome": "Gabinete",
         "preco": 238.92,
-        "desc": "Gabinete gamer da marca Pichau de altíssima qualidade",
+        "desc": "Gabinete gamer mid-tower ATX com painel lateral de vidro temperado 4mm. Suporte para radiadores até 360mm (frontal/topo) e 280mm (traseiro). 7 slots de expansão, 2 baias 3.5\" e 2 baias 2.5\". Fluxo de ar otimizado com malha frontal e superior. Inclui 3 ventoinhas ARGB 120mm pré-instaladas (controladora 3-pin 5V). Gerenciamento de cabos com canaleta 22mm. Filtros de poeira magnéticos removíveis (topo, frontal, inferior/PSU). Comprimento máx. GPU: 410mm, altura máx. cooler CPU: 165mm.",
         "nomeFoto": "Gabinete de PC",
         "caminhoFoto": "img/gabinete.jpeg",
         "categoria": "periferico"
@@ -13,7 +13,7 @@
         "id": "processador",
         "nome": "Processador Ryzen 9",
         "preco": 569.87,
-        "desc": "Processador Ryzen 9 de 134 threads e 98 núcleos",
+        "desc": "AMD Ryzen 9 7900X 12 núcleos / 24 threads, arquitetura Zen 4 5nm. Clock base 4.7GHz, boost até 5.6GHz. Cache L2 12MB + L3 64MB. TDP 170W (PPT 230W). Suporte DDR5-5200 dual-channel nativo, PCIe 5.0 x16 + 5.0 x4 NVMe. Gráficos integrados RDNA 2 (2 CUs, 2200MHz). Socket AM5 (LGA 1718). Inclui cooler Wraith Prism RGB. Ideal para gaming 4K, streaming, renderização e workloads multithread pesados.",
         "nomeFoto": "AMD Ryzen",
         "caminhoFoto": "img/processador.jpg",
         "categoria": "componente"
@@ -23,7 +23,7 @@
         "id": "mouse",
         "nome": "Mouse",
         "preco": 128.90,
-        "desc": "Mouse com hipersensibilidade",
+        "desc": "Mouse gamer ultraleve 59g, formato ambidestro ergonômico. Sensor óptico PixArt PAW3395 26000 DPI, 650 IPS, 50G aceleração. Switches ópticos Kailh GM 8.0 (80M cliques). Polling rate 1000Hz (1ms), cabo paracord flexível USB-C. 6 botões programáveis via software. Pés PTFE 100% virgem. RGB 16.8M cores zona única. Bateria 70h (RGB off) / 30h (RGB on) se wireless. Inclui dongle 2.4GHz e adaptador USB-A.",
         "nomeFoto": "Mouse gamer",
         "caminhoFoto": "img/mouse.jpeg",
         "categoria": "periferico"
@@ -33,7 +33,7 @@
         "id": "headset",
         "nome": "Headset sem fio",
         "preco": 89.70,
-        "desc": "Headset da JBL",
+        "desc": "Headset sem fio 2.4GHz + Bluetooth 5.3 dual-mode. Drivers dinâmicos 50mm revestidos em titânio, resposta 20Hz-20kHz. Microfone boom removível unidirecional com cancelamento de ruído IA (ENC). Bateria 40h (2.4GHz) / 60h (BT), carga rápida 15min = 5h. Conforto: arco aço leve, almofadas memory foam couro proteico respirável. Peso 268g. Controles no fone: volume, mute, EQ 3 presets. Compatível PC, PS5, Switch, mobile. Inclui cabo USB-C 1.5m e case transporte.",
         "nomeFoto": "Fone sem fio",
         "caminhoFoto": "img/headset.jpeg",
         "categoria": "acessorio"
@@ -43,7 +43,7 @@
         "id": "mousepad",
         "nome": "Mousepad",
         "preco": 46.90,
-        "desc": "Mousepad confortável para jogos",
+        "desc": "Mousepad XL 900x400x4mm, superfície tecido microtexturizado controle/velocidade balanceado. Base borracha natural antiderrapante 3mm com textura diamante. Costas reforçadas anti-desfiamento 360°. Impermeável IPX4 (resistente a derramamentos). Compatível sensores ópticos/laser alta precisão. Superfície otimizada para DPI baixo e alto. Espessura 4mm conforto pulso. Logotipo sublimado resistente desgaste. Enrolável para transporte.",
         "nomeFoto": "Mousepad",
         "caminhoFoto": "img/mousepad.jpeg",
         "categoria": "acessorio"
@@ -53,7 +53,7 @@
         "id": "teclado",
         "nome": "Teclado Gamer",
         "preco": 890.86,
-        "desc": "Teclado com LED embutido",
+        "desc": "Teclado mecânico 75% (81 teclas) hot-swap PCB 5 pinos. Switches Gateron G Pro 3.0 Yellow linear pré-lubrificados fábrica (50g atuação, 3.4mm curso). Keycaps PBT doubleshot perfil Cherry, legends shine-through. RGB por tecla south-facing + underglow 14 zonas. Polling 8000Hz (0.125ms), N-key rollover. Estrutura alumínio CNC 6063, gasket mount poro + PCB flex cuts. Bateria 4000mAh 200h (RGB off), 3 modos: 2.4GHz/BT5.1/USB-C. Inclui extrator switches/keycaps, switches extras, cabo coiled aviator.",
         "nomeFoto": "Teclado LGBT",
         "caminhoFoto": "img/teclado-gamer.jpeg",
         "categoria": "periferico"
