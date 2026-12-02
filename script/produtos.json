@@ -48,7 +48,7 @@
         "caminhoFoto": "img/mousepad.jpeg",
         "categoria": "acessorio"
     },
-    
+
     {
         "id": "teclado",
         "nome": "Teclado Gamer",
@@ -56,6 +56,106 @@
         "desc": "Teclado com LED embutido",
         "nomeFoto": "Teclado LGBT",
         "caminhoFoto": "img/teclado-gamer.jpeg",
+        "categoria": "periferico"
+    },
+
+    {
+        "id": "cadeira-gamer",
+        "nome": "Cadeira Gamer",
+        "preco": 1299.90,
+        "desc": "Cadeira gamer ergonômica com ajuste de altura, encosto reclinável 180°, apoio de braço 4D e base em nylon reforçado. Estofamento em couro PU premium com espuma de alta densidade. Suporta até 150kg. Ideal para longas sessões de jogo ou trabalho.",
+        "nomeFoto": "Cadeira Gamer",
+        "caminhoFoto": "img/cadeira-gamer.jpeg",
+        "categoria": "periferico"
+    },
+
+    {
+        "id": "cooler",
+        "nome": "Cooler CPU",
+        "preco": 189.90,
+        "desc": "Cooler para processador com heatpipes de cobre de 6mm, base niquelada e ventoinha PWM 120mm silenciosa (até 1500 RPM). Compatível com sockets Intel LGA 1700/1200/115x e AMD AM5/AM4. TDP suportado: 220W. Inclui pasta térmica.",
+        "nomeFoto": "Cooler CPU",
+        "caminhoFoto": "img/cooler.jpeg",
+        "categoria": "componente"
+    },
+
+    {
+        "id": "fonte",
+        "nome": "Fonte 750W 80 Plus Gold",
+        "preco": 349.90,
+        "desc": "Fonte ATX 750W certificada 80 Plus Gold, totalmente modular. Capacitores japoneses 105°C, proteção OVP/UVP/OCP/OPP/SCP. Ventoinha 120mm FDB com modo zero RPM. Cabos flat pretos. Garantia 10 anos. Ideal para GPUs até RTX 4070 Ti.",
+        "nomeFoto": "Fonte 750W",
+        "caminhoFoto": "img/fonte.jpeg",
+        "categoria": "componente"
+    },
+
+    {
+        "id": "memoria-ram",
+        "nome": "Memória RAM 16GB DDR5 5600MHz",
+        "preco": 299.90,
+        "desc": "Kit 2x8GB DDR5 5600MHz CL46 1.1V. Compatível Intel 12/13/14 gen e AMD Ryzen 7000/9000. PMIC integrado para melhor eficiência energética. XMP 3.0 / EXPO. Heatspreader alumínio anodizado preto. Garantia vitalícia.",
+        "nomeFoto": "Memória RAM DDR5",
+        "caminhoFoto": "img/memoria-ram.jpeg",
+        "categoria": "componente"
+    },
+
+    {
+        "id": "monitor",
+        "nome": "Monitor 27\" 1440p 165Hz IPS",
+        "preco": 1499.90,
+        "desc": "Monitor gamer 27 polegadas QHD (2560x1440) painel IPS 165Hz 1ms GtG. Cobertura 95% DCI-P3, HDR400, FreeSync Premium / G-Sync Compatible. Entradas: 2x HDMI 2.0, 1x DP 1.4. Base com ajuste de altura, inclinação e pivot. Low blue light flicker-free.",
+        "nomeFoto": "Monitor 27 QHD",
+        "caminhoFoto": "img/monitor.jpeg",
+        "categoria": "periferico"
+    },
+
+    {
+        "id": "placa-de-video",
+        "nome": "Placa de Vídeo RTX 4070 12GB",
+        "preco": 7999.90,
+        "desc": "GeForce RTX 4070 12GB GDDR6X 192-bit. 5888 núcleos CUDA, base 1920MHz boost 2475MHz. DLSS 3, Ray Tracing 3ª gen, AV1 encode. 2x HDMI 2.1, 3x DP 1.4a. 200W TGP, conector 16-pin. 3 ventoinhas axial-tech, backplate metal. 3 anos garantia.",
+        "nomeFoto": "RTX 4070 12GB",
+        "caminhoFoto": "img/placa-de-video.jpeg",
+        "categoria": "componente"
+    },
+
+    {
+        "id": "placa-mae",
+        "nome": "Placa-Mãe B760M DDR5 WiFi",
+        "preco": 899.90,
+        "desc": "Placa-mãe Micro-ATX chipset Intel B760, socket LGA 1700. Suporta DDR5 até 7200MHz (OC), 4 slots, máx 128GB. VRM 12+1+1 fases DrMOS. 1x PCIe 4.0 x16, 1x M.2 PCIe 4.0, 3x M.2 PCIe 3.0. Wi-Fi 6E, 2.5G LAN, USB 3.2 Gen 2x2 20Gbps. BIOS FlashBack.",
+        "nomeFoto": "Placa-Mãe B760M",
+        "caminhoFoto": "img/placa-mae.jpeg",
+        "categoria": "componente"
+    },
+
+    {
+        "id": "ssd-nvme",
+        "nome": "SSD NVMe 1TB PCIe 4.0",
+        "preco": 399.90,
+        "desc": "SSD M.2 2280 1TB PCIe 4.0 x4, controlador DRAM-less HMB, NAND 3D TLC. Leitura seq. 7000 MB/s, escrita 5300 MB/s. IOPS aleat. 650K/700K. TBW 600TB. Criptografia AES 256-bit, TCG Opal 2.0. Garantia 5 anos. Ideal para gaming e workloads pesados.",
+        "nomeFoto": "SSD NVMe 1TB",
+        "caminhoFoto": "img/ssd-nvme.jpeg",
+        "categoria": "componente"
+    },
+
+    {
+        "id": "suporte-monitor",
+        "nome": "Suporte Monitor Braço Articulado",
+        "preco": 149.90,
+        "desc": "Braço articulado para monitor 13-32\" até 8kg. VESA 75x75 e 100x100. Ajuste: altura 400mm, inclinação +90°/-45°, rotação 360°, pivô 180°. Gestão de cabos integrada. Base com morsa (até 85mm) e furo de mesa (até 50mm). Construção aço carbono + alumínio.",
+        "nomeFoto": "Suporte Monitor",
+        "caminhoFoto": "img/suporte-monitor.jpeg",
+        "categoria": "acessorio"
+    },
+
+    {
+        "id": "webcam",
+        "nome": "Webcam Full HD 1080p 60fps",
+        "preco": 299.90,
+        "desc": "Webcam 1080p 60fps com sensor CMOS 2MP, lente de vidro f/2.0, campo de visão 78°. Foco automático, correção de luz baixa, dois microfones estéreo com redução de ruído. Clip universal com rosca 1/4\". USB 2.0 plug-and-play. Compatível Windows/macOS/Linux. Tampa de privacidade inclusa.",
+        "nomeFoto": "Webcam 1080p",
+        "caminhoFoto": "img/webcam.jpeg",
         "categoria": "periferico"
     }
 ]
