@@ -6,7 +6,7 @@
     <title>Finalizar pagamento</title>
     <link rel="stylesheet" href="../css/FinalziarCompra.css">
     <link rel="stylesheet" href="../css/header.css">
-    <link rel="icon" type="image/png" href="../img/ificon.jpeg">
+    <link rel="icon" href="/favicon.ico">
 </head>
 <body>
     <header class="header"><!-- inserção por JS --></header>
@@ -48,44 +48,7 @@
                 </div>
             </section>
 
-            <section class="painel pagamento">
-                <h2>Forma de pagamento</h2>
-                <div class="opcoes-pagamento" role="group" aria-label="Forma de pagamento">
-                    <label class="opcao selecionada"><input type="radio" name="metodo" value="cartao" checked><span aria-hidden="true">▣</span>Cartão</label>
-                    <label class="opcao"><input type="radio" name="metodo" value="carteira"><span aria-hidden="true">▤</span>Carteira</label>
-                    <label class="opcao"><input type="radio" name="metodo" value="dinheiro"><span aria-hidden="true">＄</span>Dinheiro</label>
-                </div>
-                <div id="dados-cartao">
-                    <div class="campo">
-                        <label for="titular">Nome no cartão</label>
-                        <input id="titular" name="titular" autocomplete="cc-name" placeholder="Nome como aparece no cartão" required>
-                    </div>
-                    <div class="campo">
-                        <label for="numero-cartao">Número do cartão</label>
-                        <input id="numero-cartao" name="numero-cartao" inputmode="numeric" autocomplete="cc-number" placeholder="0000 0000 0000 0000" maxlength="23" required>
-                    </div>
-                    <div class="linha-campos validade">
-                        <div class="campo">
-                            <label for="mes">Validade</label>
-                            <select id="mes" name="mes" autocomplete="cc-exp-month" required>
-                                <option value="">Mês</option>
-                                <option>01</option><option>02</option><option>03</option><option>04</option>
-                                <option>05</option><option>06</option><option>07</option><option>08</option>
-                                <option>09</option><option>10</option><option>11</option><option>12</option>
-                            </select>
-                        </div>
-                        <div class="campo">
-                            <label class="visually-hidden" for="ano">Ano de validade</label>
-                            <select id="ano" name="ano" autocomplete="cc-exp-year" required>
-                                <option value="">Ano</option>
-                                <option>2026</option><option>2027</option><option>2028</option><option>2029</option>
-                                <option>2030</option><option>2031</option><option>2032</option><option>2033</option>
-                            </select>
-                        </div>
-                    </div>
-                </div>
-                <p id="aviso-metodo" class="aviso" hidden>Esta opção será confirmada com a loja no próximo passo.</p>
-                <button class="botao-finalizar" type="submit">Finalizar pedido</button>
+            
                 <p class="nota-seguranca">Demonstração de interface: nenhum dado de pagamento é enviado ou armazenado.</p>
                 <p id="mensagem-pedido" class="mensagem" role="status" hidden></p>
             </section>
