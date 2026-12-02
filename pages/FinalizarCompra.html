@@ -11,8 +11,8 @@
 <body>
     <header class="header"><!-- inserção por JS --></header>
 
-    <main class="checkout">
-        <form class="checkout-form" id="form-pagamento">
+    <main class="pagamento-pai">
+        <form class="pagamento-form" id="form-pagamento">
             <section class="painel endereco">
                 <h1>Endereço de entrega</h1>
                 <div class="campo">
@@ -47,24 +47,10 @@
                     </div>
                 </div>
             </section>
-
-            
                 <p class="nota-seguranca">Demonstração de interface: nenhum dado de pagamento é enviado ou armazenado.</p>
                 <p id="mensagem-pedido" class="mensagem" role="status" hidden></p>
             </section>
         </form>
-
-        <aside class="painel resumo">
-            <h2>Resumo do pedido</h2>
-            <div class="produto-resumo">
-                <img src="../img/logo.png" alt="Logo da loja">
-                <div><strong>Seu pedido</strong><p>Itens selecionados no carrinho</p></div>
-            </div>
-            <div class="linha-resumo"><span>Subtotal</span><strong id="subtotal">—</strong></div>
-            <div class="linha-resumo"><span>Frete</span><strong id="frete">—</strong></div>
-            <div class="linha-resumo total"><span>Total</span><strong id="total">—</strong></div>
-            <p class="resumo-observacao">O valor final será confirmado conforme os itens do carrinho.</p>
-        </aside>
     </main>
 
     <script src="../script/script.js"></script>

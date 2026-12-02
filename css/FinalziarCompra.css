@@ -29,18 +29,14 @@ body {
     font-family: Arial, Helvetica, sans-serif;
 }
 
-/* Área principal do checkout */
-.checkout {
-    display: grid;
-    grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.85fr);
-    gap: 24px;
-    width: min(1120px, calc(100% - 40px));
+/* Área principal */
+.pagamento-pai {
+    width: min(720px, calc(100% - 40px));
     margin: 42px auto 70px;
-    align-items: start;
     flex: 1;
 }
 
-.checkout-form {
+.pagamento-form {
     display: grid;
     gap: 24px;
     min-width: 0;
@@ -111,95 +107,8 @@ body {
     gap: 12px;
 }
 
-/* Opções de pagamento */
-.opcoes-pagamento {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-    margin-bottom: 20px;
-}
-
-.opcao {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    min-height: 82px;
-    border: 1px solid var(--borda);
-    border-radius: 6px;
-    color: var(--texto-suave);
-    font-size: 0.82rem;
-    cursor: pointer;
-}
-
-.opcao span {
-    font-size: 1.35rem;
-}
-
-.opcao input {
-    position: absolute;
-    inset: 0;
-    opacity: 0;
-    cursor: pointer;
-}
-
-.opcao.selecionada {
-    border: 2px solid var(--laranja);
-    color: var(--laranja);
-    background: rgba(242, 107, 33, 0.08);
-}
-
-.opcao:focus-within {
-    outline: 2px solid rgba(242, 107, 33, 0.45);
-    outline-offset: 2px;
-}
-
-.visually-hidden {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
-}
-
-/* Botão finalizar */
-.botao-finalizar {
-    width: 100%;
-    margin-top: 4px;
-    padding: 13px 18px;
-    border: 0;
-    border-radius: 6px;
-    background: var(--laranja);
-    color: #fff;
-    font-size: 0.92rem;
-    font-weight: 700;
-    cursor: pointer;
-    transition: background-color 0.2s ease, transform 0.15s ease;
-}
-
-.botao-finalizar:hover {
-    background: var(--laranja-hover);
-}
-
-.botao-finalizar:active {
-    transform: translateY(1px);
-}
-
-.botao-finalizar:focus-visible {
-    outline: 2px solid #fff;
-    outline-offset: 3px;
-}
-
-/* Notas e mensagens */
-.nota-seguranca,
-.resumo-observacao {
-    margin-top: 12px;
+/* Notas e mensagens (filhos diretos do form) */
+.nota-seguranca {
     color: var(--texto-suave);
     font-size: 0.76rem;
     line-height: 1.5;
@@ -212,65 +121,6 @@ body {
     background: #263d2b;
     color: #b8e5c1;
     font-size: 0.85rem;
-}
-
-/* Resumo do pedido (lado direito) */
-.produto-resumo {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 24px;
-}
-
-.produto-resumo img {
-    width: 54px;
-    height: 54px;
-    object-fit: contain;
-    border: 1px solid var(--borda);
-    border-radius: 6px;
-}
-
-.produto-resumo strong {
-    font-size: 0.88rem;
-}
-
-.produto-resumo p {
-    margin-top: 5px;
-    color: var(--texto-suave);
-    font-size: 0.78rem;
-}
-
-.linha-resumo {
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-    margin: 13px 0;
-    font-size: 0.84rem;
-}
-
-.linha-resumo span {
-    color: var(--texto-suave);
-}
-
-.linha-resumo strong {
-    font-variant-numeric: tabular-nums;
-}
-
-.linha-resumo.total {
-    margin-top: 20px;
-    padding-top: 18px;
-    border-top: 1px solid var(--borda);
-    font-size: 0.95rem;
-}
-
-.linha-resumo.total span {
-    color: var(--texto);
-    font-weight: 700;
-}
-
-.resumo {
-    position: sticky;
-    top: 24px;
 }
 
 [hidden] {
@@ -316,15 +166,10 @@ body > footer {
 
 /* Responsividade */
 @media (max-width: 760px) {
-    .checkout {
-        grid-template-columns: 1fr;
+    .pagamento-pai {
         width: min(100% - 28px, 560px);
         margin-top: 24px;
         margin-bottom: 36px;
-        gap: 18px;
-    }
-    .resumo {
-        position: static;
     }
     .painel {
         padding: 19px;
@@ -335,13 +180,6 @@ body > footer {
     .linha-campos {
         grid-template-columns: 1fr;
         gap: 0;
-    }
-    .opcoes-pagamento {
-        gap: 7px;
-    }
-    .opcao {
-        min-height: 74px;
-        font-size: 0.75rem;
     }
 }
 

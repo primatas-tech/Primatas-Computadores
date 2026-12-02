@@ -317,7 +317,7 @@ async function carregarProdutos() { // Carrega todos os objetos a partir do .jso
     const conteiner = document.querySelector("#imagem"); // Verifica se está na página produto ou na página carrinho
     const carrinho = document.querySelector(".itens-carrinho");
     const catalogo = document.querySelector(".catalogo");
-    const f_compra = document.querySelector(".chekout");
+    const f_compra = document.querySelector(".pagamento-pai");
     let resposta = 0;
     if (conteiner || carrinho || catalogo) {
         resposta = await fetch("../script/produtos.json"); 
@@ -352,7 +352,7 @@ function carregarCatalogo(categoria) {
 async function main() { // Código inteiro do JS, que agora é assíncrono por causa do json
     const itens = await carregarProdutos();
 
-    const f_compra = document.querySelector(".checkout");
+    const f_compra = document.querySelector(".pagamento-pai");
     if (!f_compra) {
         for (const p of itens) {
             catalogo.set(p.id, new Produto(p.nome, p.preco, p.desc, p.nomeFoto, p.caminhoFoto, p.id, p.categoria))
