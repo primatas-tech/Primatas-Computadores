@@ -422,7 +422,7 @@ async function main() { // Código inteiro do JS, que agora é assíncrono por c
         const contato = document.createElement("h3");
         const email = document.createElement("p");
         contato.textContent = "Contato: ";
-        email.textContent = "Email: ";
+        email.textContent = "Email: primatas.tech0101@gmail.com";
 
         div2.append(contato, email);
 
