@@ -500,6 +500,22 @@ async function main() { // Código inteiro do JS, que agora é assíncrono por c
             })
         });
     }
+
+    const conteiner_pagamento = document.querySelector(".pagamento-pai");
+    if (conteiner_pagamento) {
+        const btn = document.querySelector(".pagar")
+        btn.addEventListener("click", () => {
+            const formulario = document.querySelector(".pagamento-form");
+            formulario.innerHTML = " ";
+
+            const mensagem = document.createElement("p");
+            mensagem.className = "redirecionamento";
+            mensagem.innerHTML = "Pagamento realizado, obrigado por comprar na primatas <br> Voltando ao menu em breve";
+            conteiner_pagamento.appendChild(mensagem);
+
+            setTimeout(function () {window.location.href = "/index.html"}, 3500);
+        })
+    }
 }
 
 const catalogo = new Map();

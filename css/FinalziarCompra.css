@@ -123,6 +123,52 @@ body {
     font-size: 0.85rem;
 }
 
+/* Botão Finalizar Pagamento - padrão laranja, largura total do form */
+.pagar {
+    margin-top: 8px;
+}
+
+.pagar button {
+    width: 100%;
+    padding: 14px 24px;
+    border: none;
+    border-radius: 6px;
+    background: var(--laranja);
+    color: var(--texto);
+    font: inherit;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.05s ease;
+}
+
+.pagar button:hover {
+    background: var(--laranja-hover);
+}
+
+.pagar button:active {
+    transform: scale(0.98);
+}
+
+.pagar button:focus-visible {
+    outline: 2px solid var(--laranja);
+    outline-offset: 2px;
+}
+
+/* Mensagem de redirecionamento - centralizada, fonte distinta */
+.redirecionamento {
+    margin-top: 24px;
+    padding: 20px;
+    text-align: center;
+    color: var(--texto);
+    font-family: "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    background: var(--fundo-card);
+    border: 1px solid var(--borda);
+    border-radius: 9px;
+}
+
 [hidden] {
     display: none !important;
 }
